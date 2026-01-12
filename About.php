@@ -114,18 +114,18 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
           <h3 class="mt-5 mb-3">Meet the Team</h3>
           <div class="row">
             <div class="col-md-4 text-center mb-4">
-              <img src="https://scontent.fmnl45-2.fna.fbcdn.net/v/t39.30808-1/564724678_789803570535936_6287668310946606898_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=109&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeEi8SYRNyD4qfLqNf2X65Wv5fMqFQ6TgzHl8yoVDpODMUTtORRLHxl9SrjQulZ9W_D8Q8I3WxlRVSQtFn7N8HxI&_nc_ohc=L0odwnn5DrIQ7kNvwHZQMHa&_nc_oc=Adn6MqhuWr_eZtlmzk2fvXT7M31TiXW0J1rpFXDOSU29sZok16L33_oP4bzQ5XMybA4&_nc_zt=24&_nc_ht=scontent.fmnl45-2.fna&_nc_gid=Fq7LR4mcJL3q0caYwmC-qA&oh=00_AfeQQ7PSxmGmNwKBhA_IPXwYBPybYBwHwDFmZYwuEhBcPg&oe=6900FA53" class="rounded-circle mb-2" alt="Team Member 1">
+              <img src="https://scontent.fmnl4-4.fna.fbcdn.net/v/t39.30808-1/591930909_825680580281568_7247925565141214354_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=102&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeH7kdquQl2QS13L1VzRVcQgVn7g5goGQqhWfuDmCgZCqFiqPgcjXx-b9lWmIEH5prk-2vihegFWRdmuGFDe481O&_nc_ohc=tQqxq8ApXZgQ7kNvwGRxAIk&_nc_oc=AdlEp7dkWTadBPlWDcSRs9fcpP-qSFsq3vwIX_a6BwcOtbK61Hfhic22aUBl5x6aKxs&_nc_zt=24&_nc_ht=scontent.fmnl4-4.fna&_nc_gid=Y3KOOEyBHCeSr23MmxaBcA&oh=00_AfpfDrmOK7UOqvRQV2lsm0NDzmBfxC4Bw1mNLldj4JedFQ&oe=696ADE55" class="rounded-circle mb-2" alt="Team Member 1">
               <h5>John Regienald</h5>
               <p class="text-muted">Founder & CEO</p>
             </div>
             <div class="col-md-4 text-center mb-4">
-              <img src="https://scontent.fmnl45-2.fna.fbcdn.net/v/t39.30808-1/544734926_1759483318012001_2104424727844761203_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=108&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeFVJmMyUHKAGsD0lshXVPyFBhRXDZ2nOW4GFFcNnac5bqQvJWVrddGkm1aCqtgJ6m64_kjEPUZZKTTyLVCF-207&_nc_ohc=3SBtGYSJzYsQ7kNvwHG9KOe&_nc_oc=AdnFUSBB5BTD2Wzsvk8XjFXmt3YjYC7iVkZvypH1PiERARpfw_soBn8aIgZRRlrxL3w&_nc_zt=24&_nc_ht=scontent.fmnl45-2.fna&_nc_gid=TxUfCJQlDvZNbLinyjHWyw&oh=00_AffEhFI3qbEA_nFvxnJSebG6-_C6EmYcxiAghzDzRjzPBQ&oe=6900DBD1" class="rounded-circle mb-2" alt="Team Member 2">
+              <img src="https://scontent.fmnl4-7.fna.fbcdn.net/v/t39.30808-1/544734926_1759483318012001_2104424727844761203_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=108&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeFVJmMyUHKAGsD0lshXVPyFBhRXDZ2nOW4GFFcNnac5bqQvJWVrddGkm1aCqtgJ6m64_kjEPUZZKTTyLVCF-207&_nc_ohc=2CcfAtV0yjYQ7kNvwGQoJgu&_nc_oc=AdkTtgMNpJhWecAYMXr17cAwB5X-P5kxAyAm5bvbNvD3JII7xyiXxnW_L9rBFJZjqkc&_nc_zt=24&_nc_ht=scontent.fmnl4-7.fna&_nc_gid=63TPsAC8s254tr4YNvxRdA&oh=00_AfrY7DLNuZW3OyV8saZ_cnIFcXGGP_AHmLCN6GcAtSUJOQ&oe=696AFC91" class="rounded-circle mb-2" alt="Team Member 2">
               <h5>Maria Jobel</h5>
               <p class="text-muted">Head of Operations</p>
             </div>
             <div class="col-md-4 text-center mb-4">
-              <img src="https://scontent.fmnl45-2.fna.fbcdn.net/v/t39.30808-1/545586364_122140666826870248_9067851434944872428_n.jpg?stp=dst-jpg_s100x100_tt6&_nc_cat=109&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeGhCpsVGaojRDq5s4jJfkEE5NGt7PJ3zqnk0a3s8nfOqeEC2K3UNszj4nsDkSVOMsRCyhFzIdWjn0lFEcC1gXQZ&_nc_ohc=0oJv0MYiaYMQ7kNvwFNLnZE&_nc_oc=AdnBF8g1hyqY0rAmOu2lxmQbnm0ubhDoBwaAoaJa-f4-gjga7c5U_7w83Yjfa60_ovI&_nc_ad=z-m&_nc_cid=0&_nc_zt=24&_nc_ht=scontent.fmnl45-2.fna&_nc_gid=hhY6x-4OkOWLpVNKRJP_DQ&oh=00_AfcQtFlcgdQ1AdhmyS1U77rQPdj1taYmxEAHEvOtq772rw&oe=6900A605" class="rounded-circle mb-2" alt="Team Member 3">
-              <h5>Jai Jemira</h5>
+              <img src="https://scontent.fmnl4-1.fna.fbcdn.net/v/t39.30808-1/593555227_1622453572461970_815533780395948200_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=103&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeG8oMahixIJ5HwVN5Fpe9qQIPRKjNjucpog9EqM2O5ymmG95Stp9GYwocyLmFALpB3JfJuBMyyPtfXjIOt7LdZz&_nc_ohc=IVJRy4K1Cx0Q7kNvwHvu21W&_nc_oc=AdnmAIyqZfPFbXl1566Vll3fq5u7GpNpjK_ZOAymM1fsGxzxR1kQwFArRAs_bXDFD2I&_nc_zt=24&_nc_ht=scontent.fmnl4-1.fna&_nc_gid=9jmC0H1BjQHwQhI4gn89Ig&oh=00_AfrW5zdEvJpy3LabziHAUKBxkhrahrw6hlDKQQC9Lgc18Q&oe=696AEECC" class="rounded-circle mb-2" alt="Team Member 3">
+              <h5>Jemira</h5>
               <p class="text-muted">Customer Success</p>
             </div>
           </div>

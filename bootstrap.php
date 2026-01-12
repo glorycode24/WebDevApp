@@ -220,6 +220,49 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
   <!-- Custom JavaScript for modal interactions -->
   <script>
 
+    // 1. REUSABLE TOAST FUNCTION
+    function showToast(message, type = 'success') {
+        const toastContainer = document.getElementById('toastContainer');
+        
+        // Create the toast element
+        const toastEl = document.createElement('div');
+        const bgClass = type === 'success' ? 'bg-success' : 'bg-danger';
+        
+        toastEl.className = `toast align-items-center text-white ${bgClass} border-0`;
+        toastEl.setAttribute('role', 'alert');
+        toastEl.setAttribute('aria-live', 'assertive');
+        toastEl.setAttribute('aria-atomic', 'true');
+        
+        toastEl.innerHTML = `
+          <div class="d-flex">
+            <div class="toast-body fs-6">
+              ${type === 'success' ? '<i class="fas fa-check-circle me-2"></i>' : '<i class="fas fa-exclamation-circle me-2"></i>'}
+              ${message}
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+          </div>
+        `;
+        
+        toastContainer.appendChild(toastEl);
+        
+        // Initialize Bootstrap Toast
+        const toast = new bootstrap.Toast(toastEl, { delay: 2000 }); // 2000ms = 2 seconds
+        toast.show();
+        
+        // Remove from DOM after it hides
+        toastEl.addEventListener('hidden.bs.toast', () => {
+            toastEl.remove();
+        });
+    }
+
+    // 2. Cart Count Helper
+    function updateCartCount(newCount) {
+        const cartBadge = document.querySelector('.navbar .fa-shopping-cart').nextElementSibling;
+        if (cartBadge) {
+            cartBadge.textContent = newCount;
+        }
+    }
+
     $(document).ready(function () {
       
       function updateCartCount(newCount) {
@@ -587,59 +630,47 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
         fetchAndRenderFeaturedProducts();
 
         $(document).on('click', '.add-to-cart-btn', function() {
-        // Get the product ID from the button's data attribute
-        var productId = $(this).data('product-id');
-        
-        // You might want to get quantity from an input field if you have one, 
-        // but we default to 1 for a simple "Add to Cart" button.
-        var quantity = 1; 
+            var productId = $(this).data('product-id');
+            var quantity = 1; 
+            var $button = $(this);
+            
+            // Optional: visual feedback on button
+            const originalText = $button.html();
+            $button.prop('disabled', true).html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Adding...');
 
-        if (!productId) {
-            alert("Error: Missing product information.");
-            return;
-        }
-
-        // Disable button and show loading state
-        var $button = $(this);
-        $button.prop('disabled', true).text('Adding...');
-
-        $.ajax({
-            url: 'cart_action.php?action=add',
-            type: 'POST',
-            dataType: 'json',
-            data: { 
-                product_id: productId, 
-                quantity: quantity 
-            },
-            success: function(response) {
-                // Use a custom modal or message box instead of alert() in production
-                if (response.success) {
-                    alert("Success! " + response.message);
-                    updateCartCount(response.total_items);
-                    // TODO: Update the cart count icon in the header here!
-                    // updateCartCount(response.total_items); 
-                } else {
-                    alert("Cart Error: " + response.message);
+            $.ajax({
+                url: 'cart_action.php?action=add',
+                type: 'POST',
+                dataType: 'json',
+                data: { product_id: productId, quantity: quantity },
+                success: function(response) {
+                    if (response.success) {
+                        // SUCCESS: Show Toast instead of Alert
+                        showToast(response.message, 'success');
+                        updateCartCount(response.total_items);
+                    } else {
+                        // LOGIC ERROR (e.g. stock limit): Show Error Toast
+                        showToast(response.message, 'error');
+                    }
+                },
+                error: function(xhr, status, error) {
+                    if (xhr.status === 401) {
+                        // User not logged in: Open Login Modal
+                        const loginModal = new bootstrap.Modal(document.getElementById('loginModal'));
+                        loginModal.show();
+                        $('#loginMessage').text("Please log in to add items to your cart.").css('color', 'red');
+                    } else {
+                        showToast("An unknown error occurred.", 'error');
+                    }
+                },
+                complete: function() {
+                    $button.prop('disabled', false).html(originalText);
                 }
-            },
-            error: function(xhr, status, error) {
-                // If the user isn't logged in, the server returns 401
-                if (xhr.status === 401) {
-                    alert("Error: " + xhr.responseJSON.message);
-                } else {
-                    alert("An unknown error occurred while adding to cart.");
-                    console.error("AJAX Error:", error);
-                }
-            },
-            complete: function() {
-                // Re-enable button
-                $button.prop('disabled', false).text('Add to Cart');
-            }
         });
     });
       
     });
     </script>
-    
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer" style="z-index: 1100;"></div>
 </body>
 </html>

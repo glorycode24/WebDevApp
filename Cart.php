@@ -319,6 +319,24 @@ $cart_total = 0.00; // Initialize cart total
     </div>
   </div>
 </div>
+<!-- CART PRODUCT REMOVAL CONFIRMATION MODAL -->
+ <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Remove Item</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        Are you sure you want to remove this item from your cart?
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Remove Item</button>
+      </div>
+    </div>
+  </div>
+</div>
 
   <!-- FOOTER -->
   <footer class="bg-dark text-white text-center py-3">
@@ -387,16 +405,9 @@ $cart_total = 0.00; // Initialize cart total
         }
     }
 
-    /**
-     * Handles the AJAX call to update the cart in the database.
-     * @param {number} productId The ID of the product.
-     * @param {string} action The action: 'update', 'remove'.
-     * @param {number} quantity The new quantity (for 'update' action).
-     * @param {HTMLInputElement} inputEl The quantity input element (for 'update' action).
-     */
     function processCartAction(productId, action, quantity = 0, inputEl = null) {
         if (processingProducts.has(productId)) {
-            showCartMessage("Please wait for the current action to finish.", false);
+            showCartMessage("Please wait...", false);
             return;
         }
         
@@ -404,9 +415,13 @@ $cart_total = 0.00; // Initialize cart total
         const $row = $(`#cart-item-${productId}`);
         const productPrice = parseFloat($row.data('price'));
         
-        // Disable row controls while processing
-        $row.find('button, input').prop('disabled', true);
-        $row.addClass('table-active');
+        // --- FIX: Only disable buttons, NOT the input box ---
+        // This prevents the input from flickering gray/blue while typing
+        $row.find('button').prop('disabled', true);
+        if (inputEl) {
+             // Optional: Make it read-only briefly instead of disabled to keep the style
+             $(inputEl).prop('readonly', true);
+        }
 
         const formData = new FormData();
         formData.append('product_id', productId);
@@ -420,9 +435,7 @@ $cart_total = 0.00; // Initialize cart total
         })
         .then(response => {
             if (!response.ok) {
-                // Try to read JSON error first
                 return response.json().catch(() => {
-                    // Fallback to reading text if JSON fails
                     return response.text().then(text => ({ success: false, message: text || 'Server error.' }));
                 }).then(json => { throw new Error(json.message) });
             }
@@ -430,48 +443,49 @@ $cart_total = 0.00; // Initialize cart total
         })
         .then(data => {
             if (data.success) {
-                showCartMessage(data.message, true);
+                // Only show toast for "add" or significant events, 
+                // typically we don't show a toast for every single +/- click to keep it clean.
+                // But if you want it, keep showCartMessage.
+                // showCartMessage(data.message, true); 
+                
                 updateCartCount(data.total_items);
                 
                 if (action === 'remove') {
-                    // Remove the entire row
                     $row.fadeOut(300, function() { 
                         $(this).remove(); 
                         recalculateCartTotal(); 
-                        // Show empty cart message if no rows left
                         if ($('#cart-table-body').children('tr').length === 0) {
-                            // Reload the page to display the empty cart message correctly
                             window.location.reload(); 
                         }
                     });
                 } else if (action === 'update') {
-                    // Update quantity display and subtotal
                     const newQty = parseInt(data.new_quantity);
                     const newSubtotal = newQty * productPrice;
                     
                     if (inputEl) {
-                        inputEl.value = newQty; // Ensure the input reflects the server's final value
+                        inputEl.value = newQty; 
+                        // Remove readonly now that we are done
+                        $(inputEl).prop('readonly', false);
+                        // Restore focus to input if lost (helps if user is typing fast)
+                        inputEl.focus(); 
                     }
                     $row.find('.item-subtotal-display').text(newSubtotal.toFixed(2));
                     recalculateCartTotal();
                     
-                    // Re-enable controls
-                    $row.find('button, input').prop('disabled', false);
-                    $row.removeClass('table-active');
+                    // Re-enable buttons
+                    $row.find('button').prop('disabled', false);
                 }
                 
             } else {
-                showCartMessage("Cart Error: " + data.message, false);
-                // Re-enable controls on error
-                $row.find('button, input').prop('disabled', false);
-                $row.removeClass('table-active');
+                showCartMessage(data.message, false);
+                $row.find('button').prop('disabled', false);
+                if (inputEl) $(inputEl).prop('readonly', false);
             }
         })
         .catch(error => {
-            showCartMessage("An unknown error occurred: " + error.message, false);
-            // Re-enable controls on network/catch error
-            $row.find('button, input').prop('disabled', false);
-            $row.removeClass('table-active');
+            showCartMessage("Error: " + error.message, false);
+            $row.find('button').prop('disabled', false);
+            if (inputEl) $(inputEl).prop('readonly', false);
         })
         .finally(() => {
             processingProducts.delete(productId);
@@ -537,6 +551,58 @@ $cart_total = 0.00; // Initialize cart total
         });
       }
       
+      $(document).on('click', '.increase-qty', function() {
+        const productId = $(this).data('product-id');
+        const $input = $(this).siblings('.qty-input'); // Find the input box next to the button
+        let currentQty = parseInt($input.val());
+        const maxQty = parseInt($input.attr('max'));
+
+        if (currentQty < maxQty) {
+            const newQty = currentQty + 1;
+            $input.val(newQty); // Update the visual input
+            processCartAction(productId, 'update', newQty, $input[0]); // Send to server
+        } else {
+            showCartMessage(`Cannot add more. Only ${maxQty} in stock.`, false);
+        }
+    });
+
+    $(document).on('click', '.decrease-qty', function() {
+        const productId = $(this).data('product-id');
+        const $input = $(this).siblings('.qty-input');
+        let currentQty = parseInt($input.val());
+
+        if (currentQty > 1) {
+            const newQty = currentQty - 1;
+            $input.val(newQty); // Update the visual input
+            processCartAction(productId, 'update', newQty, $input[0]); // Send to server
+        }
+    });
+
+    // --- FIX 2: Handle "Remove" (Trash Icon) Button ---
+    // Variable to store the ID of the product we want to delete
+    let productToDeleteId = null;
+
+    // 1. When the Trash Icon is clicked -> Open Modal
+    $(document).on('click', '.remove-item', function() {
+        productToDeleteId = $(this).data('product-id'); // Store the ID
+        
+        // Show the Bootstrap modal
+        const deleteModal = new bootstrap.Modal(document.getElementById('deleteModal'));
+        deleteModal.show();
+    });
+
+    // 2. When the "Remove Item" button INSIDE the modal is clicked -> Do the action
+    $('#confirmDeleteBtn').on('click', function() {
+        if (productToDeleteId) {
+            // Perform the AJAX removal
+            processCartAction(productToDeleteId, 'remove');
+            
+            // Hide the modal
+            const modalEl = document.getElementById('deleteModal');
+            const modal = bootstrap.Modal.getInstance(modalEl);
+            modal.hide();
+        }
+    });
     
       // Apply to all password fields
       setupPasswordToggle('toggleLoginPassword', 'loginPassword', 'loginPasswordIcon');

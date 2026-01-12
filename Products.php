@@ -215,25 +215,35 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
   
   <!-- Custom JavaScript for modal interactions -->
   <script>
-    function displayMessage(message, type = 'success') {
-        const container = $('#statusMessageContainer');
-        const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
-        const iconClass = type === 'success' ? 'fa-check-circle' : 'fa-times-circle';
-
-        const alertHtml = `
-            <div class="alert ${alertClass} alert-dismissible fade show d-flex align-items-center" role="alert">
-                <i class="fa ${iconClass} me-2"></i>
-                <div>${message}</div>
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+   function showToast(message, type = 'success') {
+        const toastContainer = document.getElementById('toastContainer');
+        const toastEl = document.createElement('div');
+        const bgClass = type === 'success' ? 'bg-success' : 'bg-danger';
+        
+        toastEl.className = `toast align-items-center text-white ${bgClass} border-0`;
+        toastEl.setAttribute('role', 'alert');
+        toastEl.setAttribute('aria-live', 'assertive');
+        toastEl.setAttribute('aria-atomic', 'true');
+        
+        toastEl.innerHTML = `
+          <div class="d-flex">
+            <div class="toast-body fs-6">
+              ${type === 'success' ? '<i class="fas fa-check-circle me-2"></i>' : '<i class="fas fa-exclamation-circle me-2"></i>'}
+              ${message}
             </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+          </div>
         `;
-        const $alert = $(alertHtml);
-        container.append($alert);
+        
+        toastContainer.appendChild(toastEl);
+        const toast = new bootstrap.Toast(toastEl, { delay: 1500 }); // Auto-close after 1.5 seconds
+        toast.show();
+        toastEl.addEventListener('hidden.bs.toast', () => toastEl.remove());
+    }
 
-        // Auto-close after 5 seconds
-        setTimeout(() => {
-            $alert.alert('close');
-        }, 5000);
+    function updateCartCount(count) {
+        const cartBadge = document.querySelector('.nav-link .badge');
+        if (cartBadge) cartBadge.textContent = count;
     }
 
     $(document).ready(function () {
@@ -543,21 +553,16 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
 
     const productListContainer = $('#product-list');
 
-        // --- NEW: Function to fetch and render products via AJAX ---
         function fetchAndRenderProducts() {
-            // NOTE: This call automatically gets ALL products because no 'limit' is passed.
             $.ajax({
                 url: 'product_store_api.php',
                 type: 'GET',
                 dataType: 'json',
                 success: function(response) {
-                    // *** FIX: Removed the undefined $loadingIndicator. We clear the container instead. ***
                     productListContainer.empty(); 
 
-                    if (response.success && response.products.length > 0) {
-                        // Loop through products and create HTML
+                    if (response.products && response.products.length > 0) {
                         response.products.forEach(product => {
-                            // Ensure price is a valid number, defaulting to 0.00
                             const price = parseFloat(product.price) || 0.00;
                             
                             const productCard = `
@@ -569,8 +574,9 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
                                              onerror="this.onerror=null;this.src='https://placehold.co/400x200?text=Image+Missing';">
                                         <div class="card-body d-flex flex-column">
                                             <h5 class="card-title">${product.name}</h5>
-                                            <p class="card-text text-muted flex-grow-1">${product.description.substring(0, 70) + (product.description.length > 70 ? '...' : '')}</p>
+                                            <p class="card-text text-muted flex-grow-1">${product.description ? product.description.substring(0, 70) + '...' : ''}</p>
                                             <p class="card-text fs-4 fw-bold mb-3">$${price.toFixed(2)}</p>
+                                            
                                             <button 
                                                 class="btn btn-primary add-to-cart-btn mt-auto" 
                                                 data-product-id="${product.product_id}"
@@ -584,88 +590,58 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
                             productListContainer.append(productCard);
                         });
                     } else {
-                        // Handle case where API works but returns no products
-                        productListContainer.append(`
-                            <div class="col-12">
-                                <div class="alert alert-warning text-center" role="alert">
-                                    <h4 class="alert-heading">No Products Available</h4>
-                                    <p class="mb-0">The store currently has no products listed.</p>
-                                </div>
-                            </div>
-                        `);
+                        productListContainer.append('<div class="col-12 text-center">No products found.</div>');
                     }
                 },
                 error: function(xhr, status, error) {
-                    // Handle API failure (e.g., database connection error in product_store_api.php)
-                    productListContainer.empty().append(`
-                        <div class="col-12">
-                            <div class="alert alert-danger text-center" role="alert">
-                                <h4 class="alert-heading">Failed to Load Products!</h4>
-                                <p>Could not connect to the product data source.</p>
-                                <p class="mb-0"><small>Error: ${xhr.status} ${status}</small></p>
-                            </div>
-                        </div>
-                    `);
-                    console.error("Product Fetch Error:", error, xhr.responseText);
+                    console.error("Product Fetch Error:", error);
                 }
             });
         }
         
-        // Load products when the page is ready
         fetchAndRenderProducts();
 
-    // === ADD TO CART BUTTON HANDLER ===
-      
-      // --- ADD TO CART AJAX LOGIC ---
-        // Attaches a click handler to all buttons with the class 'add-to-cart-btn'
-        $('.add-to-cart-btn').on('click', function() {
-            // Retrieve the product ID from the data attribute
+        $(document).on('click', '.add-to-cart-btn', function() {
             var productId = $(this).data('product-id');
-            // Default quantity is 1 for a single click
-            var quantity = 1; 
-
-            // Disable button and show loading state
             var $button = $(this);
-            $button.prop('disabled', true).text('Adding...');
+            const originalText = $button.html();
+
+            $button.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
 
             $.ajax({
                 url: 'cart_action.php?action=add',
                 type: 'POST',
                 dataType: 'json',
-                data: { 
-                    product_id: productId, 
-                    quantity: quantity 
-                },
+                data: { product_id: productId, quantity: 1 },
                 success: function(response) {
-                    // Use a custom modal or message box instead of alert() in production
                     if (response.success) {
-                        alert("Success! " + response.message);
-                        
-                        // TODO: Update the cart count icon in the header here!
-                        updateCartCount(response.total_items); 
+                        showToast(response.message, 'success');
+                        updateCartCount(response.total_items);
                     } else {
-                        alert("Cart Error: " + response.message);
+                        showToast(response.message, 'error');
                     }
                 },
-                error: function(xhr, status, error) {
-                    // If the user isn't logged in, the server returns 401
+                error: function(xhr) {
                     if (xhr.status === 401) {
-                        // NOTE: If the PHP handler returns JSON error, this will be available in xhr.responseJSON
-                        alert("Error: You must be logged in to add items to the cart.");
+                        // Open Login Modal
+                        const loginModal = new bootstrap.Modal(document.getElementById('loginModal'));
+                        loginModal.show();
+                        const msg = document.getElementById('loginMessage');
+                        if(msg) { msg.textContent = "Please log in to shop."; msg.style.color = 'red'; }
                     } else {
-                        alert("An unknown error occurred while adding to cart.");
-                        console.error("AJAX Error:", error);
+                        showToast("An error occurred.", 'error');
                     }
                 },
                 complete: function() {
-                    // Re-enable button
-                    $button.prop('disabled', false).html('<i class="fas fa-cart-plus"></i> Add to Cart');
+                    $button.prop('disabled', false).html(originalText);
                 }
             });
         });
-
-    });
-    </script>
-    
+        
+        // Initial Load
+        fetchAndRenderProducts();
+    });
+  </script>
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer" style="z-index: 1100;"></div>
 </body>
 </html>
