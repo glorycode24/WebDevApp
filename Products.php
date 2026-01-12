@@ -563,7 +563,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
                             const productCard = `
                                 <div class="col">
                                     <div class="card h-100 shadow-sm border-0">
-                                        <img src="${product.image_url || 'https://placehold.co/400x200?text=Product+Image'}" 
+                                        <img src="${product.product_image || 'https://placehold.co/400x200?text=Product+Image'}" 
                                              class="card-img-top product-card-img" 
                                              alt="${product.name}" 
                                              onerror="this.onerror=null;this.src='https://placehold.co/400x200?text=Image+Missing';">

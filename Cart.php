@@ -33,7 +33,7 @@ function get_user_cart_items($user_id) {
                 c.quantity, 
                 p.name, 
                 p.price, 
-                p.image_url,
+                p.product_image,
                 p.stock_quantity
             FROM carts c
             JOIN products p ON c.product_id = p.product_id
@@ -183,7 +183,7 @@ $cart_total = 0.00; // Initialize cart total
                     <tr id="cart-item-<?php echo $item['product_id']; ?>" data-product-id="<?php echo $item['product_id']; ?>" data-price="<?php echo htmlspecialchars($item['price']); ?>">
                         <td>
                             <div class="d-flex align-items-center">
-                                <img src="<?php echo htmlspecialchars($item['image_url'] ?? 'https://placehold.co/80x80/007bff/ffffff?text=Product'); ?>" 
+                                <img src="<?php echo htmlspecialchars($item['product_image'] ?? 'https://placehold.co/80x80/007bff/ffffff?text=Product'); ?>" 
                                      alt="<?php echo htmlspecialchars($item['name']); ?>" class="cart-img me-3" onerror="this.onerror=null;this.src='https://placehold.co/80x80/007bff/ffffff?text=Product';">
                                 <div>
                                     <h6 class="mb-0"><?php echo htmlspecialchars($item['name']); ?></h6>

@@ -31,7 +31,7 @@ if (!$product_id) {
 }
 
 // 4. Prepare and Execute the SQL SELECT statement
-$sql = "SELECT product_id, name, price, stock_quantity, description 
+$sql = "SELECT product_id, name, price, stock_quantity, description, product_image
         FROM products 
         WHERE product_id = ?";
         

@@ -22,15 +22,17 @@ switch ($action) {
         $price = $_POST['price'];
         $stock = $_POST['stock_quantity'];
         $desc = $_POST['description'];
+        $product_image = $_POST['product_image'];
+
 
         if ($action == 'insert') {
-            $sql = "INSERT INTO products (name, price, stock_quantity, description) VALUES (?, ?, ?, ?)";
+            $sql = "INSERT INTO products (name, price, stock_quantity, description, product_image) VALUES (?, ?, ?, ?, ?)";
             $stmt = $conn->prepare($sql);
-            $stmt->bind_param("sdis", $name, $price, $stock, $desc);
+            $stmt->bind_param("sdiss", $name, $price, $stock, $desc, $product_image);
         } else { // update
-            $sql = "UPDATE products SET name=?, price=?, stock_quantity=?, description=? WHERE product_id=?";
+            $sql = "UPDATE products SET name=?, price=?, stock_quantity=?, description=?, product_image=? WHERE product_id=?";
             $stmt = $conn->prepare($sql);
-            $stmt->bind_param("sdisi", $name, $price, $stock, $desc, $product_id);
+            $stmt->bind_param("sdissi", $name, $price, $stock, $desc, $product_image, $product_id);
         }
 
         if ($stmt->execute()) {

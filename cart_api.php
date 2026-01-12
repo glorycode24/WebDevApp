@@ -29,7 +29,7 @@ $sql = "SELECT
             c.quantity, 
             p.name, 
             p.price, 
-            p.image_url, 
+            p.product_image, 
             p.stock_quantity
         FROM carts c
         JOIN products p ON c.product_id = p.product_id

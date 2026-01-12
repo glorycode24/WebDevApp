@@ -36,7 +36,7 @@ $conn->set_charset("utf8mb4");
 $limit = $_GET['limit'] ?? null; // Get optional limit parameter (used by bootstrap.php for featured products)
 
 // Base query
-$sql = "SELECT product_id, name, description, price, stock_quantity, image_url FROM products";
+$sql = "SELECT product_id, name, description, price, stock_quantity, product_image FROM products";
 
 // Add LIMIT clause if specified (for featured products on bootstrap.php)
 if (is_numeric($limit) && $limit > 0) {

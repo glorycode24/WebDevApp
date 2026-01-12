@@ -62,6 +62,7 @@ if (!isset($_SESSION['logged_in']) || $_SESSION['role'] !== 'admin') {
                     <th>Price</th>
                     <th>Stock</th>
                     <th>Description</th>
+                    <th>Image URL</th>
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -95,6 +96,10 @@ if (!isset($_SESSION['logged_in']) || $_SESSION['role'] !== 'admin') {
                         <label for="description" class="form-label">Description</label>
                         <textarea class="form-control" id="description" name="description" rows="3"></textarea>
                     </div>
+                    <div class="mb-3">
+    <label for="product_image" class="form-label">Product Image URL</label>
+    <input type="text" class="form-control" id="product_image" name="product_image" placeholder="https://example.com/image.jpg" required>
+</div>
                     <button type="submit" class="btn btn-primary">Save Product</button>
                 </form>
             </div>
