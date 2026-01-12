@@ -226,9 +226,9 @@ $cart_total = 0.00; // Initialize cart total
         
         <div class="d-flex justify-content-end mt-4">
             <a href="Products.php" class="btn btn-secondary me-2">Continue Shopping</a>
-            <button class="btn btn-success" id="checkout-button">
-                <i class="fas fa-credit-card me-2"></i> Checkout ($<span id="checkout-total-display"><?php echo number_format($cart_total, 2); ?></span>)
-            </button>
+            <a href="checkout.php" class="btn btn-success">
+    <i class="fas fa-credit-card me-2"></i> Checkout ($<span id="checkout-total-display"><?php echo number_format($cart_total, 2); ?></span>)
+</a>
         </div>
     <?php endif; ?>
   </div>
