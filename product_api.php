@@ -22,7 +22,7 @@ $order_column_index = $_POST['order'][0]['column'];
 $order_dir = $_POST['order'][0]['dir'];
 
 // Map DataTables column index to actual DB column names
-$columns = array('product_id', 'name', 'price', 'stock_quantity', 'description'); 
+$columns = array('product_id', 'name', 'price', 'stock_quantity', 'description', 'product_image'); 
 $order_column = $columns[$order_column_index];
 
 // 2. Count total records (without filter)

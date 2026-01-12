@@ -16,7 +16,12 @@ $(document).ready(function() {
             { "data": "price" },
             { "data": "stock_quantity" },
             { "data": "description" },
-            { 
+            { "data": "product_image",
+                "render": function(data, type, row) {
+                    return `<img src="${data}" width="60">`;
+                }
+            },
+            {
                 "data": null, // Use null to indicate this column doesn't map directly to a data property
                 "render": function (data, type, row) {
                     // Create Edit and Delete buttons
@@ -53,6 +58,7 @@ var userTable = $('#userTable').DataTable({
         { "data": "actions" }
     ]
 });
+   
     var userRoleModal = new bootstrap.Modal(document.getElementById('userRoleModal'));
     // 2. INITIALIZE THE BOOTSTRAP MODAL
     // NOTE: This must be done AFTER the table, but BEFORE any handlers use it.
@@ -82,6 +88,7 @@ var userTable = $('#userTable').DataTable({
                 $('#price').val(data.price);
                 $('#stock_quantity').val(data.stock_quantity);
                 $('#description').val(data.description);
+                $('#product_image').val(data.product_image);
                 $('#productModalLabel').text('Edit Product: ' + data.name);
                 productModal.show();
             }
