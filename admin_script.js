@@ -1,5 +1,17 @@
 $(document).ready(function() {
 
+    // --- HELPER: Show Custom Feedback Modal ---
+    function showAdminMessage(title, message, isSuccess = true) {
+        const icon = isSuccess 
+            ? '<i class="fas fa-check-circle text-success fa-3x"></i>' 
+            : '<i class="fas fa-times-circle text-danger fa-3x"></i>';
+        
+        $('#feedbackIcon').html(icon);
+        $('#feedbackTitle').text(title);
+        $('#feedbackMessage').text(message);
+        new bootstrap.Modal(document.getElementById('feedbackModal')).show();
+    }
+
     // --- 1. PRODUCT TABLE ---
     var productTable = $('#productTable').DataTable({
         "processing": true,
@@ -22,11 +34,10 @@ $(document).ready(function() {
         ]
     });
 
-    // --- 2. ORDER TABLE (NEW) ---
-    // This connects to the admin_order_api.php file we just created
+    // --- 2. ORDER TABLE ---
     var orderTable = $('#orderTable').DataTable({
         "ajax": "admin_order_api.php", 
-        "order": [[ 0, "desc" ]], // Newest orders first
+        "order": [[ 0, "desc" ]], 
         "columns": [
             { "data": "order_id" },
             { "data": null, render: function(data, type, row) { return row.first_name + ' ' + row.last_name; } },
@@ -58,81 +69,12 @@ $(document).ready(function() {
         ]
     });
 
-    // --- BUTTON HANDLERS ---
 
-    // View Order Details
-    $('#orderTable tbody').on('click', '.viewOrderBtn', function() {
-        var id = $(this).data('id');
-        
-        // Set IDs for the modal and the hidden form input
-        $('#view_order_id').text(id);
-        $('#status_order_id').val(id); 
-        $('#orderItemsTableBody').html('<tr><td colspan="4" class="text-center">Loading details...</td></tr>');
-        
-        // Show Modal
-        new bootstrap.Modal(document.getElementById('orderModal')).show();
+    // ============================================
+    // PRODUCT ACTIONS
+    // ============================================
 
-        // Fetch Data
-        $.get('admin_order_api.php?order_id=' + id, function(data) {
-            // Fill Info
-            $('#view_shipping').text(data.info.shipping_address);
-            $('#view_payment').text(data.info.payment_method);
-            $('#view_total').text('$' + parseFloat(data.info.total_amount).toFixed(2));
-            
-            // Set Status Badge
-            const status = data.info.order_status;
-            let badgeClass = 'bg-secondary';
-            if(status === 'Pending') badgeClass = 'bg-warning text-dark';
-            else if(status === 'Completed' || status === 'Shipped') badgeClass = 'bg-success';
-            else if(status === 'Cancelled') badgeClass = 'bg-danger';
-            
-            $('#view_status_badge').html(`<span class="badge ${badgeClass}">${status}</span>`);
-            
-            // Set Dropdown Value
-            $('#status_select').val(status);
-
-            // Fill Items Table
-            var rows = '';
-            if(data.items) {
-                data.items.forEach(function(item) {
-                    var subtotal = item.quantity * item.price_at_purchase;
-                    rows += `<tr>
-                        <td>
-                            <div class="d-flex align-items-center">
-                                <img src="${item.product_image}" width="30" class="me-2">
-                                ${item.name}
-                            </div>
-                        </td>
-                        <td>${item.quantity}</td>
-                        <td>$${parseFloat(item.price_at_purchase).toFixed(2)}</td>
-                        <td>$${subtotal.toFixed(2)}</td>
-                    </tr>`;
-                });
-            }
-            $('#orderItemsTableBody').html(rows);
-        }, 'json');
-    });
-
-    // 2. Update Order Status
-    $('#statusForm').submit(function(e) {
-        e.preventDefault();
-        
-        if(!confirm("Change order status? If cancelling, stock will be restored.")) return;
-
-        $.post('admin_order_status.php', $(this).serialize(), function(res) {
-            if(res.success) {
-                alert(res.message);
-                // Refresh the table to show new status
-                $('#orderTable').DataTable().ajax.reload(); 
-                // Close modal
-                bootstrap.Modal.getInstance(document.getElementById('orderModal')).hide();
-            } else {
-                alert("Error: " + res.message);
-            }
-        }, 'json');
-    });
-
-    // Open Add Product Modal
+    // Open Add Modal
     $('button[data-bs-target="#addProductModal"]').click(function() {
         $('#productForm')[0].reset();
         $('#p_id').val('');
@@ -157,32 +99,55 @@ $(document).ready(function() {
         });
     });
 
-    // Save Product
+    // Save Product (Add/Update)
     $('#productForm').submit(function(e) {
         e.preventDefault();
         var formData = $(this).serialize();
         var action = $('#action_type').val(); 
         
         $.post('product_action.php?action=' + action, formData, function(response) {
+            // Close the form modal first
+            bootstrap.Modal.getInstance(document.getElementById('productModal')).hide();
+            
             if(response.success) {
-                bootstrap.Modal.getInstance(document.getElementById('productModal')).hide();
                 productTable.ajax.reload();
-                alert("Success: " + response.message);
+                // Show Success Modal
+                showAdminMessage("Success!", response.message, true);
             } else {
-                alert("Error: " + response.message);
+                // Show Error Modal
+                showAdminMessage("Error", response.message, false);
             }
         }, 'json');
     });
 
-    // Delete Product
+    // --- DELETE PRODUCT LOGIC ---
+    let productToDelete = null;
+
+    // 1. Click Delete -> Show Confirmation Modal
     $('#productTable tbody').on('click', '.deleteBtn', function() {
-        if(confirm('Delete this product?')) {
-            var id = $(this).data('id');
-            $.post('product_action.php?action=delete', {product_id: id}, function(res) {
+        productToDelete = $(this).data('id');
+        new bootstrap.Modal(document.getElementById('deleteProductConfirmModal')).show();
+    });
+
+    // 2. Click "Delete" inside Modal -> Perform Action
+    $('#confirmDeleteProductBtn').click(function() {
+        if(productToDelete) {
+            $.post('product_action.php?action=delete', {product_id: productToDelete}, function(res) {
+                // Hide Confirm Modal
+                bootstrap.Modal.getInstance(document.getElementById('deleteProductConfirmModal')).hide();
                 productTable.ajax.reload();
+                
+                // Show Feedback
+                if(res.success) showAdminMessage("Deleted", res.message, true);
+                else showAdminMessage("Error", res.message, false);
             }, 'json');
         }
     });
+
+
+    // ============================================
+    // USER ACTIONS
+    // ============================================
 
     // Edit User Role
     $('#userTable tbody').on('click', '.editUserBtn', function() {
@@ -201,21 +166,111 @@ $(document).ready(function() {
         $.post('user_action.php?action=update_role', $(this).serialize(), function(res) {
             bootstrap.Modal.getInstance(document.getElementById('userRoleModal')).hide();
             userTable.ajax.reload();
-            alert(res.message);
+            
+            if(res.success) showAdminMessage("Updated", res.message, true);
+            else showAdminMessage("Error", res.message, false);
+
         }, 'json');
     });
 
-    // Delete User
+    // --- DELETE USER LOGIC ---
+    let userToDelete = null;
+
     $('#userTable tbody').on('click', '.deleteUserBtn', function() {
-        if(confirm('Are you sure? This cannot be undone.')) {
-            var id = $(this).data('id');
-            $.post('user_action.php?action=delete', {user_id: id}, function(res) {
+        userToDelete = $(this).data('id');
+        new bootstrap.Modal(document.getElementById('deleteUserConfirmModal')).show();
+    });
+
+    $('#confirmDeleteUserBtn').click(function() {
+        if(userToDelete) {
+            $.post('user_action.php?action=delete', {user_id: userToDelete}, function(res) {
+                bootstrap.Modal.getInstance(document.getElementById('deleteUserConfirmModal')).hide();
+                
                 if(res.success) {
                     userTable.ajax.reload();
+                    showAdminMessage("Deleted", res.message, true);
                 } else {
-                    alert(res.message);
+                    showAdminMessage("Error", res.message, false);
                 }
             }, 'json');
         }
     });
+
+
+    // ============================================
+    // ORDER ACTIONS
+    // ============================================
+
+    // View Order Details
+    $('#orderTable tbody').on('click', '.viewOrderBtn', function() {
+        var id = $(this).data('id');
+        $('#view_order_id').text(id);
+        $('#status_order_id').val(id); 
+        $('#orderItemsTableBody').html('<tr><td colspan="4" class="text-center">Loading details...</td></tr>');
+        
+        new bootstrap.Modal(document.getElementById('orderModal')).show();
+
+        $.get('admin_order_api.php?order_id=' + id, function(data) {
+            $('#view_shipping').text(data.info.shipping_address);
+            $('#view_payment').text(data.info.payment_method);
+            $('#view_total').text('$' + parseFloat(data.info.total_amount).toFixed(2));
+            
+            const status = data.info.order_status;
+            let badgeClass = 'bg-secondary';
+            if(status === 'Pending') badgeClass = 'bg-warning text-dark';
+            else if(status === 'Completed' || status === 'Shipped') badgeClass = 'bg-success';
+            else if(status === 'Cancelled') badgeClass = 'bg-danger';
+            
+            $('#view_status_badge').html(`<span class="badge ${badgeClass}">${status}</span>`);
+            $('#status_select').val(status);
+
+            var rows = '';
+            if(data.items) {
+                data.items.forEach(function(item) {
+                    var subtotal = item.quantity * item.price_at_purchase;
+                    rows += `<tr>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="${item.product_image}" width="30" class="me-2">
+                                ${item.name}
+                            </div>
+                        </td>
+                        <td>${item.quantity}</td>
+                        <td>$${parseFloat(item.price_at_purchase).toFixed(2)}</td>
+                        <td>$${subtotal.toFixed(2)}</td>
+                    </tr>`;
+                });
+            }
+            $('#orderItemsTableBody').html(rows);
+        }, 'json');
+    });
+
+    // --- UPDATE ORDER STATUS LOGIC ---
+    
+    // 1. Submit form -> Show Confirmation Modal instead of confirm()
+    $('#statusForm').submit(function(e) {
+        e.preventDefault();
+        new bootstrap.Modal(document.getElementById('statusConfirmModal')).show();
+    });
+
+    // 2. Click "Yes" in Modal -> Perform AJAX
+    $('#confirmStatusBtn').click(function() {
+        var formData = $('#statusForm').serialize();
+        
+        $.post('admin_order_status.php', formData, function(res) {
+            bootstrap.Modal.getInstance(document.getElementById('statusConfirmModal')).hide();
+            
+            if(res.success) {
+                // Refresh table
+                $('#orderTable').DataTable().ajax.reload(); 
+                // Close order details modal
+                bootstrap.Modal.getInstance(document.getElementById('orderModal')).hide();
+                // Show Success Message
+                showAdminMessage("Updated", res.message, true);
+            } else {
+                showAdminMessage("Error", res.message, false);
+            }
+        }, 'json');
+    });
+
 });
