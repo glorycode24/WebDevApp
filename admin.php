@@ -194,6 +194,21 @@ if (!isset($_SESSION['logged_in']) || $_SESSION['role'] !== 'admin') {
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
+                <div class="alert alert-light border d-flex justify-content-between align-items-center mb-4">
+                    <strong>Current Status: <span id="view_status_badge"></span></strong>
+                    <form id="statusForm" class="d-flex gap-2">
+                        <input type="hidden" name="order_id" id="status_order_id">
+                        <select class="form-select form-select-sm" name="status" id="status_select">
+                            <option value="Pending">Pending</option>
+                            <option value="Processing">Processing</option>
+                            <option value="Shipped">Shipped</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Cancelled" class="text-danger">Cancelled (Restock Items)</option>
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-primary">Update</button>
+                    </form>
+                </div>
+
                 <div class="row mb-3">
                     <div class="col-md-6">
                         <h6>Shipping Address:</h6>

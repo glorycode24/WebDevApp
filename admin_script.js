@@ -63,16 +63,35 @@ $(document).ready(function() {
     // View Order Details
     $('#orderTable tbody').on('click', '.viewOrderBtn', function() {
         var id = $(this).data('id');
+        
+        // Set IDs for the modal and the hidden form input
         $('#view_order_id').text(id);
+        $('#status_order_id').val(id); 
         $('#orderItemsTableBody').html('<tr><td colspan="4" class="text-center">Loading details...</td></tr>');
         
+        // Show Modal
         new bootstrap.Modal(document.getElementById('orderModal')).show();
 
+        // Fetch Data
         $.get('admin_order_api.php?order_id=' + id, function(data) {
+            // Fill Info
             $('#view_shipping').text(data.info.shipping_address);
             $('#view_payment').text(data.info.payment_method);
             $('#view_total').text('$' + parseFloat(data.info.total_amount).toFixed(2));
             
+            // Set Status Badge
+            const status = data.info.order_status;
+            let badgeClass = 'bg-secondary';
+            if(status === 'Pending') badgeClass = 'bg-warning text-dark';
+            else if(status === 'Completed' || status === 'Shipped') badgeClass = 'bg-success';
+            else if(status === 'Cancelled') badgeClass = 'bg-danger';
+            
+            $('#view_status_badge').html(`<span class="badge ${badgeClass}">${status}</span>`);
+            
+            // Set Dropdown Value
+            $('#status_select').val(status);
+
+            // Fill Items Table
             var rows = '';
             if(data.items) {
                 data.items.forEach(function(item) {
@@ -91,6 +110,25 @@ $(document).ready(function() {
                 });
             }
             $('#orderItemsTableBody').html(rows);
+        }, 'json');
+    });
+
+    // 2. Update Order Status
+    $('#statusForm').submit(function(e) {
+        e.preventDefault();
+        
+        if(!confirm("Change order status? If cancelling, stock will be restored.")) return;
+
+        $.post('admin_order_status.php', $(this).serialize(), function(res) {
+            if(res.success) {
+                alert(res.message);
+                // Refresh the table to show new status
+                $('#orderTable').DataTable().ajax.reload(); 
+                // Close modal
+                bootstrap.Modal.getInstance(document.getElementById('orderModal')).hide();
+            } else {
+                alert("Error: " + res.message);
+            }
         }, 'json');
     });
 
