@@ -124,7 +124,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
               <p class="text-muted">Head of Operations</p>
             </div>
             <div class="col-md-4 text-center mb-4">
-              <img src="https://scontent.fmnl4-1.fna.fbcdn.net/v/t39.30808-1/593555227_1622453572461970_815533780395948200_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=103&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeG8oMahixIJ5HwVN5Fpe9qQIPRKjNjucpog9EqM2O5ymmG95Stp9GYwocyLmFALpB3JfJuBMyyPtfXjIOt7LdZz&_nc_ohc=IVJRy4K1Cx0Q7kNvwHvu21W&_nc_oc=AdnmAIyqZfPFbXl1566Vll3fq5u7GpNpjK_ZOAymM1fsGxzxR1kQwFArRAs_bXDFD2I&_nc_zt=24&_nc_ht=scontent.fmnl4-1.fna&_nc_gid=9jmC0H1BjQHwQhI4gn89Ig&oh=00_AfrW5zdEvJpy3LabziHAUKBxkhrahrw6hlDKQQC9Lgc18Q&oe=696AEECC" class="rounded-circle mb-2" alt="Team Member 3">
+              <img src="https://scontent.fcrk3-2.fna.fbcdn.net/v/t39.30808-1/578820433_122151905678870248_2924641142162495703_n.jpg?stp=c0.9.720.720a_dst-jpg_s200x200_tt6&_nc_cat=104&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeGQrnrmd0liYFzzlJ4nq5NAC_dlYhNn_vEL92ViE2f-8cfyC8CfWr2Q8DTUB65clGYutCCxA-i15D7U0JsqfDm6&_nc_ohc=721Nxmo5unUQ7kNvwHK5ww1&_nc_oc=Adk3sBEfwIGtLIOoOQAK24CYYEl1T7YQqoUqnevLC40w12_UR27r1pl0MygLBI0zY9E&_nc_zt=24&_nc_ht=scontent.fcrk3-2.fna&_nc_gid=cpJCHoYApqwv3u-6k2Y-Kg&oh=00_AfpKHtU7O0JJtY-USHxr0ML_ZlqynDShQUoZ8u34PY_tmg&oe=696BC717" class="rounded-circle mb-2" alt="Team Member 3">
               <h5>Jemira</h5>
               <p class="text-muted">Customer Success</p>
             </div>

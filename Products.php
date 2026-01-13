@@ -156,6 +156,49 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
       </div>
     </div>
   </div>
+  
+  <!-- PRODUCT DETAILS MODAL -->
+  <div class="modal fade" id="productDetailsModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content border-0 shadow">
+      <div class="modal-header border-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body pb-5">
+        <div class="row g-4">
+            <div class="col-md-6 text-center">
+                <img id="modalProductImage" src="" alt="Product" class="img-fluid rounded shadow-sm" style="max-height: 400px; object-fit: cover;">
+            </div>
+            <div class="col-md-6">
+                <h2 id="modalProductName" class="fw-bold mb-2"></h2>
+                <h3 class="text-primary fw-bold mb-3">$<span id="modalProductPrice"></span></h3>
+                
+                <p id="modalProductDescription" class="text-muted mb-4" style="line-height: 1.8;"></p>
+                
+                <div class="mb-3">
+                    <span class="badge bg-success" id="modalStockBadge">In Stock</span>
+                    <span class="text-muted ms-2 small">Stock: <span id="modalStockCount"></span></span>
+                </div>
+
+                <div class="d-flex align-items-center mb-4">
+                    <label for="modalQuantity" class="me-3 fw-bold">Quantity:</label>
+                    <input type="number" id="modalQuantity" class="form-control text-center" value="1" min="1" style="width: 80px;">
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button class="btn btn-primary btn-lg buy-now-btn" id="modalBuyNowBtn">
+                        <i class="fas fa-bolt me-2"></i> Buy Now
+                    </button>
+                    <button class="btn btn-outline-secondary btn-lg add-to-cart-btn" id="modalAddToCartBtn">
+                        <i class="fas fa-shopping-cart me-2"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
   <!-- FORGOT PASSWORD MODAL -->
   <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotPasswordModalLabel" aria-hidden="true">
@@ -551,11 +594,17 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
         }
       });
 
-    const productListContainer = $('#product-list');
+    // --- PRODUCT RENDERING ---
+        const productListContainer = $('#product-list, #featured-product-list'); 
 
         function fetchAndRenderProducts() {
+            // Determine URL based on page (bootstrap.php uses limit=4, Products.php uses all)
+            // Simple check: if #featured-product-list exists, we are on homepage
+            const isHome = $('#featured-product-list').length > 0;
+            const url = isHome ? 'product_store_api.php?limit=4' : 'product_store_api.php';
+
             $.ajax({
-                url: 'product_store_api.php',
+                url: url,
                 type: 'GET',
                 dataType: 'json',
                 success: function(response) {
@@ -564,25 +613,43 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
                     if (response.products && response.products.length > 0) {
                         response.products.forEach(product => {
                             const price = parseFloat(product.price) || 0.00;
+                            // Escape quotes for the JSON string to prevent JS errors
+                            const productData = JSON.stringify(product).replace(/"/g, '&quot;');
                             
                             const productCard = `
                                 <div class="col">
-                                    <div class="card h-100 shadow-sm border-0">
-                                        <img src="${product.product_image || 'https://placehold.co/400x200?text=Product+Image'}" 
-                                             class="card-img-top product-card-img" 
-                                             alt="${product.name}" 
-                                             onerror="this.onerror=null;this.src='https://placehold.co/400x200?text=Image+Missing';">
+                                    <div class="card h-100 shadow-sm border-0 product-card-hover">
+                                        <a href="#" class="text-decoration-none text-dark view-product-details" data-product='${productData}'>
+                                            <img src="${product.product_image || 'https://placehold.co/400x200?text=Product+Image'}" 
+                                                 class="card-img-top product-card-img" 
+                                                 alt="${product.name}" 
+                                                 style="height: 200px; object-fit: cover; cursor: pointer;"
+                                                 onerror="this.onerror=null;this.src='https://placehold.co/400x200?text=Image+Missing';">
+                                        </a>
+                                        
                                         <div class="card-body d-flex flex-column">
-                                            <h5 class="card-title">${product.name}</h5>
-                                            <p class="card-text text-muted flex-grow-1">${product.description ? product.description.substring(0, 70) + '...' : ''}</p>
-                                            <p class="card-text fs-4 fw-bold mb-3">$${price.toFixed(2)}</p>
+                                            <a href="#" class="text-decoration-none text-dark view-product-details" data-product='${productData}'>
+                                                <h5 class="card-title fw-bold">${product.name}</h5>
+                                            </a>
+                                            <p class="card-text text-muted flex-grow-1 small">
+                                                ${product.description ? product.description.substring(0, 60) + '...' : ''}
+                                            </p>
+                                            <p class="card-text fs-5 fw-bold text-primary mb-3">$${price.toFixed(2)}</p>
                                             
-                                            <button 
-                                                class="btn btn-primary add-to-cart-btn mt-auto" 
-                                                data-product-id="${product.product_id}"
-                                            >
-                                                <i class="fas fa-cart-plus"></i> Add to Cart
-                                            </button>
+                                            <div class="mt-auto d-flex gap-2">
+                                                <button 
+                                                    class="btn btn-outline-primary flex-grow-1 add-to-cart-btn" 
+                                                    data-product-id="${product.product_id}"
+                                                >
+                                                    <i class="fas fa-cart-plus"></i> Add
+                                                </button>
+                                                <button 
+                                                    class="btn btn-success flex-grow-1 buy-now-btn" 
+                                                    data-product-id="${product.product_id}"
+                                                >
+                                                    Buy Now
+                                                </button>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -590,56 +657,124 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
                             productListContainer.append(productCard);
                         });
                     } else {
-                        productListContainer.append('<div class="col-12 text-center">No products found.</div>');
+                        productListContainer.append('<div class="col-12 text-center py-5">No products found.</div>');
                     }
                 },
-                error: function(xhr, status, error) {
-                    console.error("Product Fetch Error:", error);
+                error: function() {
+                    productListContainer.html('<div class="col-12 text-center text-danger">Failed to load products.</div>');
                 }
             });
         }
         
         fetchAndRenderProducts();
 
-        $(document).on('click', '.add-to-cart-btn', function() {
-            var productId = $(this).data('product-id');
-            var $button = $(this);
-            const originalText = $button.html();
 
-            $button.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
+        // --- OPEN PRODUCT DETAILS MODAL ---
+        $(document).on('click', '.view-product-details', function(e) {
+            e.preventDefault();
+            // Retrieve data from the clicked element
+            const product = $(this).data('product');
+            
+            // Populate Modal
+            // Reset quantity to 1 every time modal opens
+            $('#modalQuantity').val(1);
+// Set the max attribute to match stock (prevents ordering more than available)
+            $('#modalQuantity').attr('max', product.stock_quantity);
+            $('#modalProductImage').attr('src', product.product_image);
+            $('#modalProductName').text(product.name);
+            $('#modalProductPrice').text(parseFloat(product.price).toFixed(2));
+            $('#modalProductDescription').text(product.description);
+            $('#modalStockCount').text(product.stock_quantity);
+            
+            // Attach IDs to the buttons inside the modal so they work too!
+            $('#modalAddToCartBtn').data('product-id', product.product_id);
+            $('#modalBuyNowBtn').data('product-id', product.product_id);
+
+            // Show Badge Logic
+            if(product.stock_quantity > 0) {
+                $('#modalStockBadge').removeClass('bg-danger').addClass('bg-success').text('In Stock');
+                $('#modalBuyNowBtn, #modalAddToCartBtn').prop('disabled', false);
+            } else {
+                $('#modalStockBadge').removeClass('bg-success').addClass('bg-danger').text('Out of Stock');
+                $('#modalBuyNowBtn, #modalAddToCartBtn').prop('disabled', true);
+            }
+
+            // Open Modal
+            const modal = new bootstrap.Modal(document.getElementById('productDetailsModal'));
+            modal.show();
+        });
+
+
+        // --- HANDLER: ADD TO CART (Standard) ---
+        $(document).on('click', '.add-to-cart-btn', function() {
+            handleCartAction($(this), 'add');
+        });
+
+        // --- HANDLER: BUY NOW (Add + Redirect) ---
+        $(document).on('click', '.buy-now-btn', function() {
+            handleCartAction($(this), 'buy_now');
+        });
+
+        // Combined Function for Cart Actions
+        function handleCartAction($btn, type) {
+            var productId = $btn.data('product-id');
+            var originalText = $btn.html();
+            
+            // Default quantity is 1 (for grid buttons)
+            var quantity = 1;
+
+            // NEW: If this button is inside the modal, grab the input value
+            if ($btn.closest('#productDetailsModal').length > 0) {
+                quantity = $('#modalQuantity').val();
+                
+                // Basic validation
+                if(quantity < 1) quantity = 1;
+            }
+            
+            // Loading State
+            $btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
 
             $.ajax({
                 url: 'cart_action.php?action=add',
                 type: 'POST',
                 dataType: 'json',
-                data: { product_id: productId, quantity: 1 },
+                data: { product_id: productId, quantity: quantity }, // Send the dynamic quantity
                 success: function(response) {
                     if (response.success) {
-                        showToast(response.message, 'success');
                         updateCartCount(response.total_items);
+                        
+                        if (type === 'buy_now') {
+                            // REDIRECT IMMEDIATELY TO CHECKOUT
+                            window.location.href = 'checkout.php';
+                        } else {
+                            // Stay on page and show toast
+                            showToast(response.message, 'success');
+                            // If action came from modal, close it
+                            var modalEl = document.getElementById('productDetailsModal');
+                            var modal = bootstrap.Modal.getInstance(modalEl);
+                            if (modal) modal.hide();
+                        }
                     } else {
                         showToast(response.message, 'error');
                     }
                 },
                 error: function(xhr) {
                     if (xhr.status === 401) {
-                        // Open Login Modal
+                        var prodModal = bootstrap.Modal.getInstance(document.getElementById('productDetailsModal'));
+                        if (prodModal) prodModal.hide();
+
                         const loginModal = new bootstrap.Modal(document.getElementById('loginModal'));
                         loginModal.show();
-                        const msg = document.getElementById('loginMessage');
-                        if(msg) { msg.textContent = "Please log in to shop."; msg.style.color = 'red'; }
+                        $('#loginMessage').text("Please log in to purchase.").css('color', 'red');
                     } else {
                         showToast("An error occurred.", 'error');
                     }
                 },
                 complete: function() {
-                    $button.prop('disabled', false).html(originalText);
+                    $btn.prop('disabled', false).html(originalText);
                 }
             });
-        });
-        
-        // Initial Load
-        fetchAndRenderProducts();
+        }
     });
   </script>
     <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer" style="z-index: 1100;"></div>
