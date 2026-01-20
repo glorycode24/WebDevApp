@@ -12,7 +12,7 @@ if (!isset($_SESSION['logged_in']) || $_SESSION['role'] !== 'admin') {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Admin Dashboard - Shine</title>
+    <title>Admin Dashboard - Recur</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <link href="node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -30,7 +30,7 @@ if (!isset($_SESSION['logged_in']) || $_SESSION['role'] !== 'admin') {
 
 <nav class="navbar navbar-dark mb-4" style="background-color: #7a9e7e;">
   <div class="container-fluid px-4">
-    <span class="navbar-brand mb-0 h1">Shine Admin Panel</span>
+    <span class="navbar-brand mb-0 h1">Recur Admin Panel</span>
     <div class="d-flex align-items-center">
         <span class="text-white me-3">Welcome, <?php echo htmlspecialchars($_SESSION['user_name'] ?? 'Admin'); ?></span>
         <a href="admin_logout.php" class="btn btn-outline-light btn-sm">Log Out</a>

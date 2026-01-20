@@ -72,9 +72,17 @@ $cart_total = 0.00; // Initialize cart total
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cart - Shine</title>
+  <title>Cart - Recur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
   <!-- Bootstrap CSS (comment out to see plain HTML) -->
 <link href="./node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="./node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+
   <!-- Font Awesome for icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <style>
@@ -87,11 +95,11 @@ $cart_total = 0.00; // Initialize cart total
   </style>
 </head>
 <body>
-
+  
   <!-- NAVBAR -->
   <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
-      <a class="navbar-brand" href="bootstrap.php">Shine</a>
+      <a class="navbar-brand" href="bootstrap.php">Recur</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -147,93 +155,111 @@ $cart_total = 0.00; // Initialize cart total
   </nav>
 
   <!-- CART HEADER -->
-  <header class="text-center text-white py-5 bg-dark" style="background:url('https://picsum.photos/1200/400?cart') center/cover no-repeat;">
+  <header class="text-center text-white d-flex align-items-center justify-content-center" 
+        style="background: linear-gradient(rgba(122, 158, 126, 0.9), rgba(122, 158, 126, 0.7)), url('https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2070&auto=format&fit=crop'); background-size: cover; background-position: center; height: 300px; border-radius: 0 0 50px 50px; margin-bottom: 3rem;">
     <div class="container">
-      <h1 class="display-4">Your Shopping Cart</h1>
-      <p class="lead">Review your selected items and proceed to checkout</p>
+        <h1 class="display-3 fw-bold mb-2" style="font-family: var(--font-heading);">Your Shopping Bag</h1>
+        <p class="lead fs-4 text-white-50">Review your sustainable finds.</p>
     </div>
-  </header>
+</header>
 
   <!-- CART CONTENT -->
-  <div class="container my-5">
-    <h1 class="mb-4 text-center">Your Shopping Cart</h1>
+  <div class="container pb-5">
     <div id="cart-message" class="alert d-none" role="alert"></div>
 
     <?php if (empty($cart_items)): ?>
-        <div class="card shadow-sm p-5 text-center">
-            <i class="fas fa-box-open fa-3x text-secondary mb-3"></i>
-            <p class="lead">Your cart is empty!</p>
-            <a href="Products.php" class="btn btn-primary mt-3 w-50 mx-auto">Start Shopping</a>
+        <div class="card shadow-sm border-0 rounded-4 p-5 text-center">
+            <div class="mb-3 text-muted"><i class="fas fa-shopping-bag fa-4x"></i></div>
+            <h3 class="fw-bold" style="font-family: var(--font-heading);">Your bag is empty</h3>
+            <p class="text-muted">Looks like you haven't found your treasures yet.</p>
+            <a href="Products.php" class="btn btn-primary mt-3 px-5 rounded-pill">Start Shopping</a>
         </div>
     <?php else: ?>
-        <div class="table-responsive bg-white shadow-sm p-4">
-            <table class="table align-middle">
-                <thead>
-                    <tr>
-                        <th scope="col">Product</th>
-                        <th scope="col" class="text-center">Price</th>
-                        <th scope="col" class="text-center">Quantity</th>
-                        <th scope="col" class="text-end">Subtotal</th>
-                        <th scope="col"></th>
-                    </tr>
-                </thead>
-                <tbody id="cart-table-body">
-                    <?php foreach ($cart_items as $item): 
-                        $subtotal = $item['quantity'] * $item['price'];
-                        $cart_total += $subtotal;
-                    ?>
-                    <tr id="cart-item-<?php echo $item['product_id']; ?>" data-product-id="<?php echo $item['product_id']; ?>" data-price="<?php echo htmlspecialchars($item['price']); ?>">
-                        <td>
-                            <div class="d-flex align-items-center">
-                                <img src="<?php echo htmlspecialchars($item['product_image'] ?? 'https://placehold.co/80x80/007bff/ffffff?text=Product'); ?>" 
-                                     alt="<?php echo htmlspecialchars($item['name']); ?>" class="cart-img me-3" onerror="this.onerror=null;this.src='https://placehold.co/80x80/007bff/ffffff?text=Product';">
-                                <div>
-                                    <h6 class="mb-0"><?php echo htmlspecialchars($item['name']); ?></h6>
-                                    <small class="text-muted">In stock: <?php echo htmlspecialchars($item['stock_quantity']); ?></small>
+        <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+            <div class="card-header bg-white py-3 border-bottom">
+                <h5 class="mb-0" style="color: var(--shine-primary); font-family: var(--font-heading);">
+                    <i class="fas fa-list me-2"></i>Items in your bag
+                </h5>
+            </div>
+            <div class="table-responsive">
+                <table class="table align-middle mb-0 table-hover">
+                    <thead class="bg-light">
+                        <tr>
+                            <th scope="col" class="ps-4 py-3">Product</th>
+                            <th scope="col" class="text-center py-3">Price</th>
+                            <th scope="col" class="text-center py-3">Quantity</th>
+                            <th scope="col" class="text-end py-3">Subtotal</th>
+                            <th scope="col" class="pe-4 py-3"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart-table-body" class="bg-white">
+                        <?php foreach ($cart_items as $item): 
+                            $subtotal = $item['quantity'] * $item['price'];
+                            $cart_total += $subtotal;
+                        ?>
+                        <tr id="cart-item-<?php echo $item['product_id']; ?>" data-product-id="<?php echo $item['product_id']; ?>" data-price="<?php echo htmlspecialchars($item['price']); ?>">
+                            <td class="ps-4 py-3">
+                                <div class="d-flex align-items-center">
+                                    <img src="<?php echo htmlspecialchars($item['product_image'] ?? 'https://placehold.co/80x80?text=No+Image'); ?>" 
+                                         alt="Product" class="rounded shadow-sm me-3" 
+                                         style="width: 70px; height: 70px; object-fit: cover;"
+                                         onerror="this.src='https://placehold.co/80?text=No+Img';">
+                                    <div>
+                                        <h6 class="mb-1 fw-bold"><?php echo htmlspecialchars($item['name']); ?></h6>
+                                        <span class="badge bg-light text-muted border">Stock: <?php echo htmlspecialchars($item['stock_quantity']); ?></span>
+                                    </div>
                                 </div>
-                            </div>
-                        </td>
-                        <td class="text-center">₱<span class="product-price"><?php echo number_format($item['price'], 2); ?></span></td>
-                        <td class="text-center">
-                            <div class="d-flex justify-content-center align-items-center">
-                                <button class="btn btn-sm btn-outline-secondary decrease-qty" data-product-id="<?php echo $item['product_id']; ?>" type="button" aria-label="Decrease quantity">-</button>
-                                <input type="number" 
-                                       class="form-control qty-input mx-1" 
-                                       value="<?php echo htmlspecialchars($item['quantity']); ?>" 
-                                       min="1" 
-                                       max="<?php echo htmlspecialchars($item['stock_quantity']); ?>"
-                                       data-product-id="<?php echo $item['product_id']; ?>"
-                                       onchange="updateCartItem(this)">
-                                <button class="btn btn-sm btn-outline-secondary increase-qty" data-product-id="<?php echo $item['product_id']; ?>" type="button" aria-label="Increase quantity">+</button>
-                            </div>
-                        </td>
-                        <td class="text-end fw-bold">₱<span class="item-subtotal-display" id="subtotal-<?php echo $item['product_id']; ?>"><?php echo number_format($subtotal, 2); ?></span></td>
-                        <td>
-                            <button class="btn btn-outline-danger btn-sm remove-item" data-product-id="<?php echo $item['product_id']; ?>" aria-label="Remove item">
-                                <i class="fas fa-trash"></i>
-                            </button>
-                        </td>
-                    </tr>
-                    <?php endforeach; ?>
-                </tbody>
-                <tfoot>
-                    <tr>
-                        <th colspan="3" class="text-end">Total</th>
-                        <th class="text-end fw-bold fs-5">₱<span id="cart-total-display"><?php echo number_format($cart_total, 2); ?></span></th>
-                        <th></th>
-                    </tr>
-                </tfoot>
-            </table>
-        </div>
-        
-        <div class="d-flex justify-content-end mt-4">
-            <a href="Products.php" class="btn btn-secondary me-2">Continue Shopping</a>
-            <a href="checkout.php" class="btn btn-success">
-    <i class="fas fa-credit-card me-2"></i> Checkout (₱<span id="checkout-total-display"><?php echo number_format($cart_total, 2); ?></span>)
-</a>
+                            </td>
+                            <td class="text-center">₱<span class="product-price"><?php echo number_format($item['price'], 2); ?></span></td>
+                            <td class="text-center">
+                                <div class="d-flex justify-content-center align-items-center bg-light rounded-pill p-1 d-inline-flex border">
+                                    <button class="btn btn-sm btn-link text-decoration-none text-dark decrease-qty" data-product-id="<?php echo $item['product_id']; ?>"><i class="fas fa-minus small"></i></button>
+                                    <input type="number" 
+                                           class="form-control form-control-sm qty-input border-0 bg-transparent text-center p-0" 
+                                           style="width: 40px;"
+                                           value="<?php echo htmlspecialchars($item['quantity']); ?>" 
+                                           min="1" 
+                                           max="<?php echo htmlspecialchars($item['stock_quantity']); ?>"
+                                           data-product-id="<?php echo $item['product_id']; ?>"
+                                           onchange="updateCartItem(this)">
+                                    <button class="btn btn-sm btn-link text-decoration-none text-dark increase-qty" data-product-id="<?php echo $item['product_id']; ?>"><i class="fas fa-plus small"></i></button>
+                                </div>
+                            </td>
+                            <td class="text-end fw-bold" style="color: var(--shine-primary);">₱<span class="item-subtotal-display" id="subtotal-<?php echo $item['product_id']; ?>"><?php echo number_format($subtotal, 2); ?></span></td>
+                            <td class="pe-4 text-end">
+                                <button class="btn btn-link text-danger p-0 remove-item" data-product-id="<?php echo $item['product_id']; ?>" title="Remove">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="card-footer bg-white p-4 border-top">
+                <div class="row align-items-center">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <a href="Products.php" class="text-decoration-none text-muted">
+                            <i class="fas fa-arrow-left me-2"></i>Continue Shopping
+                        </a>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <div class="d-flex justify-content-between justify-content-md-end align-items-center mb-3">
+                            <span class="text-muted me-3">Grand Total:</span>
+                            <span class="display-6 fw-bold" style="color: var(--shine-primary); font-size: 1.5rem;">
+                                ₱<span id="cart-total-display"><?php echo number_format($cart_total, 2); ?></span>
+                            </span>
+                        </div>
+                        <a href="checkout.php" class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm">
+                            Checkout <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
     <?php endif; ?>
-  </div>
+</div>
 
   <!-- LOGIN MODAL -->
   <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
@@ -342,7 +368,7 @@ $cart_total = 0.00; // Initialize cart total
 
   <!-- FOOTER -->
   <footer class="bg-dark text-white text-center py-3">
-    <p class="mb-0">© 2025 Shine | Designed for demo purposes</p>
+    <p class="mb-0">© 2026 Recur | Designed for demo purposes</p>
   </footer>
 
   <!-- Bootstrap JS -->

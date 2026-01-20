@@ -51,7 +51,7 @@ if (empty($cart_items)) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Checkout - Shine</title>
+  <title>Checkout - Recur</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -260,7 +260,7 @@ if (empty($cart_items)) {
             <i class="fas fa-check-circle fa-5x"></i>
           </div>
           <h2 class="fw-bold mb-3" style="font-family: var(--font-heading);">Order Placed!</h2>
-          <p class="text-muted mb-4 px-4">Thank you for shopping with Shine! Your order has been successfully processed.</p>
+          <p class="text-muted mb-4 px-4">Thank you for shopping with Recur! Your order has been successfully processed.</p>
           <a href="profile.php" class="btn btn-primary btn-lg px-5 rounded-pill">View My Order</a>
         </div>
       </div>

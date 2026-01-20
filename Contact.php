@@ -15,7 +15,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact Us - Shine</title>
+  <title>Contact Us - Recur</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,7 +42,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
   <!-- NAVBAR -->
   <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
-      <a class="navbar-brand" href="bootstrap.php">Shine</a>
+      <a class="navbar-brand" href="bootstrap.php">Recur</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -133,9 +133,9 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
       <div class="row mt-5">
         <div class="col-lg-7 mx-auto text-center">
           <h4>Other Ways to Reach Us</h4>
-          <p class="mb-1"><strong>Email:</strong> support@shine.com</p>
+          <p class="mb-1"><strong>Email:</strong> support@recur.com</p>
           <p class="mb-1"><strong>Phone:</strong> (555) 123-4567</p>
-          <p><strong>Address:</strong> 123 Shine Lane, Laguna, Philippines</p>
+          <p><strong>Address:</strong> 123 Recur Lane, Laguna, Philippines</p>
         </div>
       </div>
     </div>
@@ -246,7 +246,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
 
   <!-- FOOTER -->
   <footer class="bg-dark text-white text-center py-3">
-    <p class="mb-0">© 2026 Shine | Designed for Web Development</p>
+    <p class="mb-0">© 2026 Recur | Designed for Web Development</p>
   </footer>
 
   <!-- Bootstrap JS -->

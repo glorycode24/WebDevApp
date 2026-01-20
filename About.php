@@ -15,7 +15,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Us - Shine</title>
+  <title>About Us - Recur</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,7 +42,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
   <!-- NAVBAR -->
   <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
-      <a class="navbar-brand" href="bootstrap.php">Shine</a>
+      <a class="navbar-brand" href="bootstrap.php">Recur</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -104,7 +104,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
         <span class="badge bg-white text-dark mb-3 px-3 py-2 rounded-pill">EST. 2026</span>
         <h1 class="display-3 fw-bold mb-3" style="font-family: var(--font-heading);">Our Story</h1>
         <p class="lead fs-5 text-white w-75 mx-auto">
-            Shine isn't just a store; it's a movement towards sustainable fashion. 
+            Recur isn't just a store; it's a movement towards sustainable fashion. 
             We believe every piece of clothing deserves a second chance to shine.
         </p>
     </div>
@@ -117,7 +117,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
         <div class="col-lg-8">
           <h2 class="mb-4 text-center">Who We Are</h2>
           <p>
-            Shine is dedicated to providing premium products for businesses and individuals seeking quality and style. Founded in 2025, our mission is to make shopping easy, enjoyable, and accessible to everyone.
+            Recur is dedicated to providing premium products for businesses and individuals seeking quality and style. Founded in 2025, our mission is to make shopping easy, enjoyable, and accessible to everyone.
           </p>
           <h3 class="mt-5 mb-3">Our Values</h3>
           <ul>
@@ -238,7 +238,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
 
   <!-- FOOTER -->
   <footer class="bg-dark text-white text-center py-3">
-    <p class="mb-0">© 2026 Shine | Designed for Web Development</p>
+    <p class="mb-0">© 2026 Recur | Designed for Web Development</p>
   </footer>
 
   <!-- Bootstrap JS -->
