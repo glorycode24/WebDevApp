@@ -71,7 +71,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
             <!-- Logged In User Links -->
             <li class="nav-item dropdown">
               <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                Welcome, <?php echo htmlspecialchars($_SESSION['user_name']); ?>!
+                Welcome, <?php echo htmlspecialchars($_SESSION['user_name'] ?? 'User'); ?>!
               </a>
               <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
     <li><a class="dropdown-item" href="profile.php">My Profile</a></li>
@@ -201,7 +201,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
                         <i class="fas fa-bolt me-2"></i> Buy Now
                     </button>
                     <button class="btn btn-outline-secondary btn-lg add-to-cart-btn" id="modalAddToCartBtn">
-                        <i class="fas fa-shopping-cart me-2"></i> Add to Bag
+                        <i class="fas fa-shopping-bag me-2"></i> Add to Bag
                     </button>
                 </div>
             </div>
@@ -649,17 +649,17 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
                                             
                                             <div class="mt-auto d-flex gap-2">
                                                 <button 
-                                                    class="btn btn-outline-primary flex-grow-1 add-to-cart-btn" 
-                                                    data-product-id="${product.product_id}"
-                                                >
-                                                    <i class="fas fa-cart-plus"></i> Add
-                                                </button>
+    class="btn btn-outline-primary flex-grow-1 add-to-cart-btn" 
+    data-product-id="${product.product_id}"
+>
+    <i class="fas fa-shopping-bag"></i> Add
+</button>
                                                 <button 
-                                                    class="btn btn-success flex-grow-1 buy-now-btn" 
-                                                    data-product-id="${product.product_id}"
-                                                >
-                                                    Buy Now
-                                                </button>
+    class="btn btn-success flex-grow-1 buy-now-btn" 
+    data-product-id="${product.product_id}"
+>
+    <i class="fas fa-bolt me-1"></i> Buy 
+</button>
                                             </div>
                                         </div>
                                     </div>

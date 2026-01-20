@@ -111,11 +111,11 @@ if ($action === 'add') {
         if ($stmt_insert->execute()) {
             echo json_encode([
                 "success" => true, 
-                "message" => "Added '$product_name' to your cart.",
+                "message" => "Added '$product_name' to your Bag.",
                 "total_items" => get_cart_item_count()
             ]);
         } else {
-            echo json_encode(["success" => false, "message" => "Server error adding to cart."]);
+            echo json_encode(["success" => false, "message" => "Server error adding to Bag."]);
         }
         $stmt_insert->close();
     }

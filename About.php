@@ -70,7 +70,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
             <!-- Logged In User Links -->
             <li class="nav-item dropdown">
               <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                Welcome, <?php echo htmlspecialchars($_SESSION['user_name']); ?>!
+                Welcome, <?php echo htmlspecialchars($_SESSION['user_name'] ?? 'User'); ?>!
               </a>
               <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
     <li><a class="dropdown-item" href="profile.php">My Profile</a></li>

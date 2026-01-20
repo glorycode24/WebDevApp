@@ -64,14 +64,17 @@ $conn->close();
           </ul>
           <ul class="navbar-nav ms-auto">
               <li class="nav-item">
-                  <a class="nav-link" href="Cart.php">
-                      <i class="fas fa-shopping-bag"></i> Bag
-                      <span class="badge rounded-pill bg-danger"><?php echo $cart_item_count; ?></span>
-                  </a>
-              </li>
+  <a class="nav-link position-relative" href="Cart.php">
+    <i class="fas fa-shopping-bag"></i> Bag
+    <!-- Dynamic Bag Count Badge -->
+    <span class="badge rounded-pill bg-danger position-absolute top-0 start-100 translate-middle">
+      <?php echo $cart_item_count; ?>
+    </span>
+  </a>
+</li>
               <li class="nav-item dropdown">
                   <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown">
-                      Welcome, <?php echo htmlspecialchars($_SESSION['user_name']); ?>!
+                      Welcome, <?php echo htmlspecialchars($_SESSION['user_name'] ?? 'User'); ?>!
                   </a>
                   <ul class="dropdown-menu">
                       <li><a class="dropdown-item active" href="profile.php">My Profile</a></li>

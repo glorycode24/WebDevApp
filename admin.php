@@ -32,7 +32,7 @@ if (!isset($_SESSION['logged_in']) || $_SESSION['role'] !== 'admin') {
   <div class="container-fluid px-4">
     <span class="navbar-brand mb-0 h1">Recur Admin Panel</span>
     <div class="d-flex align-items-center">
-        <span class="text-white me-3">Welcome, <?php echo htmlspecialchars($_SESSION['user_name'] ?? 'Admin'); ?></span>
+        <span class="text-white me-3">Welcome, <?php echo htmlspecialchars($_SESSION['user_name'] ?? 'Admin'); ?>!</span>
         <a href="admin_logout.php" class="btn btn-outline-light btn-sm">Log Out</a>
     </div>
   </div>

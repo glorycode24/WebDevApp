@@ -108,7 +108,7 @@ if (empty($cart_items)) {
 
   <nav class="navbar navbar-light bg-white border-bottom sticky-top">
     <div class="container">
-      <a class="navbar-brand" href="bootstrap.php" style="font-family: var(--font-heading); font-size: 1.5rem; color: var(--shine-primary);">Shine</a>
+      <a class="navbar-brand" href="bootstrap.php" style="font-family: var(--font-heading); font-size: 1.5rem; color: var(--shine-primary);">Recur</a>
       <div class="ms-auto">
          <a href="Cart.php" class="text-decoration-none text-muted">
             <i class="fas fa-arrow-left me-1"></i> Back to Bag
