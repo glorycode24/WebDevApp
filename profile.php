@@ -65,7 +65,7 @@ $conn->close();
           <ul class="navbar-nav ms-auto">
               <li class="nav-item">
                   <a class="nav-link" href="Cart.php">
-                      <i class="fas fa-shopping-cart"></i> Cart
+                      <i class="fas fa-shopping-bag"></i> Bag
                       <span class="badge rounded-pill bg-danger"><?php echo $cart_item_count; ?></span>
                   </a>
               </li>

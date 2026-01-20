@@ -81,12 +81,12 @@ if ($action === 'add') {
         if ($stmt_update->execute()) {
             echo json_encode([
                 "success" => true, 
-                "message" => "Cart updated! You now have $new_quantity of '$product_name'.", 
+                "message" => "Bag updated! You now have $new_quantity of '$product_name'.", 
                 "new_quantity" => $new_quantity,
                 "total_items" => get_cart_item_count()
             ]);
         } else {
-            error_log("Cart Update Error: " . $conn->error);
+            error_log("Bag Update Error: " . $conn->error);
             echo json_encode(["success" => false, "message" => "Server error updating cart."]);
         }
         $stmt_update->close();
@@ -122,7 +122,7 @@ if ($action === 'add') {
     $stmt_check->close();
 
 } else if ($action === 'update') {
-    // This handles the +/- buttons on the Cart page
+    // This handles the +/- buttons on the Bag page
     // For 'update', $quantity is the FINAL desired amount, not an addition
     
     if ($quantity > $stock_available) {

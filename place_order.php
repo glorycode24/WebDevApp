@@ -23,7 +23,7 @@ try {
     // 1. Start Transaction (Ensures everything happens or nothing happens)
     $conn->begin_transaction();
 
-    // 2. Get Cart Items
+    // 2. Get Bag Items
     $cart_sql = "SELECT c.product_id, c.quantity, p.price, p.stock_quantity, p.name 
                  FROM carts c JOIN products p ON c.product_id = p.product_id 
                  WHERE c.user_id = ?";
@@ -75,7 +75,7 @@ try {
     $item_stmt->close();
     $stock_stmt->close();
 
-    // 6. Clear User's Cart
+    // 6. Clear User's Bag
     $clear_cart = $conn->prepare("DELETE FROM carts WHERE user_id = ?");
     $clear_cart->bind_param("i", $user_id);
     $clear_cart->execute();

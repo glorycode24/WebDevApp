@@ -57,8 +57,8 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
                     <!-- CART LINK WITH DYNAMIC COUNT -->
                     <li class="nav-item">
   <a class="nav-link position-relative" href="Cart.php">
-    <i class="fas fa-shopping-cart"></i> Cart
-    <!-- Dynamic Cart Count Badge -->
+    <i class="fas fa-shopping-bag"></i> Bag
+    <!-- Dynamic Bag Count Badge -->
     <span class="badge rounded-pill bg-danger position-absolute top-0 start-100 translate-middle">
       <?php echo $cart_item_count; ?>
     </span>

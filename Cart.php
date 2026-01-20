@@ -41,14 +41,14 @@ function get_user_cart_items($user_id) {
 
     $stmt = $conn->prepare($sql);
     if (!$stmt) {
-        error_log("Cart Fetch SQL Prepare Failed: " . $conn->error);
+        error_log("Bag Fetch SQL Prepare Failed: " . $conn->error);
         $conn->close();
         return [];
     }
 
     $stmt->bind_param("i", $user_id);
     if (!$stmt->execute()) {
-        error_log("Cart Fetch SQL Execute Failed: " . $stmt->error);
+        error_log("Bag Fetch SQL Execute Failed: " . $stmt->error);
         $stmt->close();
         $conn->close();
         return [];
@@ -72,7 +72,7 @@ $cart_total = 0.00; // Initialize cart total
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cart - Recur</title>
+  <title>Bag - Recur</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
@@ -114,8 +114,8 @@ $cart_total = 0.00; // Initialize cart total
                     <!-- CART LINK WITH DYNAMIC COUNT -->
                     <li class="nav-item">
   <a class="nav-link active position-relative" href="Cart.php">
-    <i class="fas fa-shopping-cart"></i> Cart
-    <!-- Dynamic Cart Count Badge -->
+    <i class="fas fa-shopping-bag"></i> Bag
+    <!-- Dynamic Bag Count Badge -->
     <span class="badge rounded-pill bg-danger position-absolute top-0 start-100 translate-middle">
       <?php echo $cart_item_count; ?>
     </span>

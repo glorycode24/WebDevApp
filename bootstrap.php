@@ -60,8 +60,8 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
                     <!-- CART LINK WITH DYNAMIC COUNT -->
                     <li class="nav-item">
   <a class="nav-link position-relative" href="Cart.php">
-    <i class="fas fa-shopping-cart"></i> Cart
-    <!-- Dynamic Cart Count Badge -->
+    <i class="fas fa-shopping-bag"></i> Bag
+    <!-- Dynamic Bag Count Badge -->
     <span class="badge rounded-pill bg-danger position-absolute top-0 start-100 translate-middle">
       <?php echo $cart_item_count; ?>
     </span>
@@ -114,7 +114,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
 
             <div class="col-lg-6 py-5">
                 <div class="px-5 text-start">
-                    <span class="badge rounded-pill bg-secondary mb-3 px-3 py-2" style="font-weight: 500; letter-spacing: 1px;">EST. 2025</span>
+                    <span class="badge rounded-pill bg-secondary mb-3 px-3 py-2" style="font-weight: 500; letter-spacing: 1px;">EST. 2026</span>
                     
                     <h1 class="display-3 fw-bold mb-4" style="color: var(--shine-text); line-height: 1.1;">
                         Timeless Style, <br>
@@ -236,7 +236,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
                         <i class="fas fa-bolt me-2"></i> Buy Now
                     </button>
                     <button class="btn btn-outline-secondary btn-lg add-to-cart-btn" id="modalAddToCartBtn">
-                        <i class="fas fa-shopping-cart me-2"></i> Add to Cart
+                        <i class="fas fa-shopping-cart me-2"></i> Add to Bag
                     </button>
                 </div>
             </div>
@@ -340,7 +340,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
         });
     }
 
-    // 2. Cart Count Helper
+    // 2. Bag Count Helper
     function updateCartCount(newCount) {
         const cartBadge = document.querySelector('.navbar .fa-shopping-cart').nextElementSibling;
         if (cartBadge) {
@@ -782,7 +782,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
             handleCartAction($(this), 'buy_now');
         });
 
-        // Combined Function for Cart Actions
+        // Combined Function for Bag Actions
         function handleCartAction($btn, type) {
             var productId = $btn.data('product-id');
             var originalText = $btn.html();

@@ -22,7 +22,7 @@ $stmt->execute();
 $user_data = $stmt->get_result()->fetch_assoc();
 $stmt->close();
 
-// 3. Fetch Cart Items
+// 3. Fetch Bag Items
 $cart_sql = "SELECT c.quantity, p.name, p.price, p.product_image FROM carts c JOIN products p ON c.product_id = p.product_id WHERE c.user_id = ?";
 $cart_stmt = $conn->prepare($cart_sql);
 $cart_stmt->bind_param("i", $user_id);
@@ -111,7 +111,7 @@ if (empty($cart_items)) {
       <a class="navbar-brand" href="bootstrap.php" style="font-family: var(--font-heading); font-size: 1.5rem; color: var(--shine-primary);">Shine</a>
       <div class="ms-auto">
          <a href="Cart.php" class="text-decoration-none text-muted">
-            <i class="fas fa-arrow-left me-1"></i> Back to Cart
+            <i class="fas fa-arrow-left me-1"></i> Back to Bag
          </a>
       </div>
     </div>
