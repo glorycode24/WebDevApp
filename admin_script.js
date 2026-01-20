@@ -20,7 +20,7 @@ $(document).ready(function() {
         "columns": [
             { "data": "product_id" }, 
             { "data": "name" },
-            { "data": "price", render: $.fn.dataTable.render.number(',', '.', 2, '$') },
+            { "data": "price", render: $.fn.dataTable.render.number(',', '.', 2, '₱') },
             { "data": "stock_quantity" },
             { "data": "description", "render": function(data) { return data && data.length > 30 ? data.substr(0, 30) + '...' : data; } },
             { "data": "product_image", "render": function(data) { return `<img src="${data}" width="40" height="40" style="object-fit:cover;">`; } },
@@ -42,7 +42,7 @@ $(document).ready(function() {
             { "data": "order_id" },
             { "data": null, render: function(data, type, row) { return row.first_name + ' ' + row.last_name; } },
             { "data": "created_at" },
-            { "data": "total_amount", render: $.fn.dataTable.render.number(',', '.', 2, '$') },
+            { "data": "total_amount", render: $.fn.dataTable.render.number(',', '.', 2, '₱') },
             { "data": "order_status", render: function(data) {
                 return `<span class="badge bg-${data === 'Pending' ? 'warning' : 'success'}">${data}</span>`;
             }},
@@ -213,7 +213,7 @@ $(document).ready(function() {
         $.get('admin_order_api.php?order_id=' + id, function(data) {
             $('#view_shipping').text(data.info.shipping_address);
             $('#view_payment').text(data.info.payment_method);
-            $('#view_total').text('$' + parseFloat(data.info.total_amount).toFixed(2));
+            $('#view_total').text('₱' + parseFloat(data.info.total_amount).toFixed(2));
             
             const status = data.info.order_status;
             let badgeClass = 'bg-secondary';

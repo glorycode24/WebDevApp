@@ -16,8 +16,16 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About Us - Shine</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
   <!-- Bootstrap CSS (comment out to see plain HTML) -->
 <link href="./node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="./node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
   <!-- Font Awesome for icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <style>
@@ -90,12 +98,17 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
   </nav>
 
   <!-- HERO / ABOUT HEADER -->
-  <header class="text-center text-white py-5 bg-dark" style="background:url('https://picsum.photos/1200/400?about') center/cover no-repeat;">
+ <header class="text-center text-white d-flex align-items-center justify-content-center" 
+        style="background: linear-gradient(rgba(122, 158, 126, 0.8), rgba(122, 158, 126, 0.8)), url('https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?q=80&w=2070&auto=format&fit=crop'); background-size: cover; background-position: center; height: 400px; border-radius: 0 0 50px 50px;">
     <div class="container">
-      <h1 class="display-4">About Shine</h1>
-      <p class="lead">Learn more about our mission, values, and team</p>
+        <span class="badge bg-white text-dark mb-3 px-3 py-2 rounded-pill">EST. 2026</span>
+        <h1 class="display-3 fw-bold mb-3" style="font-family: var(--font-heading);">Our Story</h1>
+        <p class="lead fs-5 text-white w-75 mx-auto">
+            Shine isn't just a store; it's a movement towards sustainable fashion. 
+            We believe every piece of clothing deserves a second chance to shine.
+        </p>
     </div>
-  </header>
+</header>
 
   <!-- ABOUT CONTENT -->
   <section class="py-5">
@@ -225,7 +238,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
 
   <!-- FOOTER -->
   <footer class="bg-dark text-white text-center py-3">
-    <p class="mb-0">© 2025 Shine | Designed for demo purposes</p>
+    <p class="mb-0">© 2026 Shine | Designed for Web Development</p>
   </footer>
 
   <!-- Bootstrap JS -->

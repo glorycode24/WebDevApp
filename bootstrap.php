@@ -19,10 +19,18 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shine - Bootstrap</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
   <!-- Bootstrap CSS (comment out to see plain HTML) -->
 <link href="./node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="./node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
   <!-- Font Awesome for icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
   <style>
     /* Add a custom style for validation error messages if you want them to be red */
     .error {
@@ -93,12 +101,44 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
   </nav>
 
   <!-- HERO -->
-  <header class="text-center text-white py-5 bg-dark" style="background:url('https://picsum.photos/1200/400?business') center/cover no-repeat;">
-    <div class="container">
-      <h1 class="display-4">Welcome to Shine</h1>
-      <p class="lead">Discover premium products for your business and lifestyle</p>
+  <header class="py-0" style="background-color: var(--shine-bg); overflow: hidden;">
+    <div class="container-fluid g-0">
+        <div class="row g-0 align-items-center flex-lg-row-reverse">
+            
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=2070&auto=format&fit=crop" 
+                     class="d-block w-100 shadow-sm" 
+                     alt="Thrift Store Rack" 
+                     style="height: 600px; object-fit: cover; border-bottom-left-radius: 50px;">
+            </div>
+
+            <div class="col-lg-6 py-5">
+                <div class="px-5 text-start">
+                    <span class="badge rounded-pill bg-secondary mb-3 px-3 py-2" style="font-weight: 500; letter-spacing: 1px;">EST. 2025</span>
+                    
+                    <h1 class="display-3 fw-bold mb-4" style="color: var(--shine-text); line-height: 1.1;">
+                        Timeless Style, <br>
+                        <span style="color: var(--shine-primary);">Sustainable Choice.</span>
+                    </h1>
+                    
+                    <p class="lead mb-4" style="color: #666; max-width: 500px;">
+                        Give pre-loved fashion a second life. Discover unique vintage pieces that tell a story, curated just for you.
+                    </p>
+                    
+                    <div class="d-grid gap-3 d-sm-flex justify-content-sm-start">
+                        <a href="Products.php" class="btn btn-primary btn-lg px-5 py-3 shadow-sm me-sm-3">
+                            Shop Collection
+                        </a>
+                        <a href="About.php" class="btn btn-outline-primary btn-lg px-5 py-3">
+                            Our Story
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
     </div>
-  </header>
+</header>
 
   <!-- PRODUCTS -->
   <main class="container my-5">
@@ -177,7 +217,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
             </div>
             <div class="col-md-6">
                 <h2 id="modalProductName" class="fw-bold mb-2"></h2>
-                <h3 class="text-primary fw-bold mb-3">$<span id="modalProductPrice"></span></h3>
+                <h3 class="text-primary fw-bold mb-3">₱<span id="modalProductPrice"></span></h3>
                 
                 <p id="modalProductDescription" class="text-muted mb-4" style="line-height: 1.8;"></p>
                 
@@ -251,7 +291,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
 
   <!-- FOOTER -->
   <footer class="bg-dark text-white text-center py-3">
-    <p class="mb-0">© 2025 Shine | Designed for demo purposes</p>
+    <p class="mb-0">© 2026 Shine | Designed for Web Development</p>
   </footer>
 
   <!-- Bootstrap JS -->
@@ -661,7 +701,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
                                             <p class="card-text text-muted flex-grow-1 small">
                                                 ${product.description ? product.description.substring(0, 60) + '...' : ''}
                                             </p>
-                                            <p class="card-text fs-5 fw-bold text-primary mb-3">$${price.toFixed(2)}</p>
+                                            <p class="card-text fs-5 fw-bold text-primary mb-3">₱${price.toFixed(2)}</p>
                                             
                                             <div class="mt-auto d-flex gap-2">
                                                 <button 

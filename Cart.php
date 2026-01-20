@@ -193,7 +193,7 @@ $cart_total = 0.00; // Initialize cart total
                                 </div>
                             </div>
                         </td>
-                        <td class="text-center">$<span class="product-price"><?php echo number_format($item['price'], 2); ?></span></td>
+                        <td class="text-center">₱<span class="product-price"><?php echo number_format($item['price'], 2); ?></span></td>
                         <td class="text-center">
                             <div class="d-flex justify-content-center align-items-center">
                                 <button class="btn btn-sm btn-outline-secondary decrease-qty" data-product-id="<?php echo $item['product_id']; ?>" type="button" aria-label="Decrease quantity">-</button>
@@ -207,7 +207,7 @@ $cart_total = 0.00; // Initialize cart total
                                 <button class="btn btn-sm btn-outline-secondary increase-qty" data-product-id="<?php echo $item['product_id']; ?>" type="button" aria-label="Increase quantity">+</button>
                             </div>
                         </td>
-                        <td class="text-end fw-bold">$<span class="item-subtotal-display" id="subtotal-<?php echo $item['product_id']; ?>"><?php echo number_format($subtotal, 2); ?></span></td>
+                        <td class="text-end fw-bold">₱<span class="item-subtotal-display" id="subtotal-<?php echo $item['product_id']; ?>"><?php echo number_format($subtotal, 2); ?></span></td>
                         <td>
                             <button class="btn btn-outline-danger btn-sm remove-item" data-product-id="<?php echo $item['product_id']; ?>" aria-label="Remove item">
                                 <i class="fas fa-trash"></i>
@@ -219,7 +219,7 @@ $cart_total = 0.00; // Initialize cart total
                 <tfoot>
                     <tr>
                         <th colspan="3" class="text-end">Total</th>
-                        <th class="text-end fw-bold fs-5">$<span id="cart-total-display"><?php echo number_format($cart_total, 2); ?></span></th>
+                        <th class="text-end fw-bold fs-5">₱<span id="cart-total-display"><?php echo number_format($cart_total, 2); ?></span></th>
                         <th></th>
                     </tr>
                 </tfoot>
@@ -229,7 +229,7 @@ $cart_total = 0.00; // Initialize cart total
         <div class="d-flex justify-content-end mt-4">
             <a href="Products.php" class="btn btn-secondary me-2">Continue Shopping</a>
             <a href="checkout.php" class="btn btn-success">
-    <i class="fas fa-credit-card me-2"></i> Checkout ($<span id="checkout-total-display"><?php echo number_format($cart_total, 2); ?></span>)
+    <i class="fas fa-credit-card me-2"></i> Checkout (₱<span id="checkout-total-display"><?php echo number_format($cart_total, 2); ?></span>)
 </a>
         </div>
     <?php endif; ?>

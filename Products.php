@@ -17,8 +17,16 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Products - Shine</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
   <!-- Bootstrap CSS (comment out to see plain HTML) -->
 <link href="./node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="./node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
   <!-- Font Awesome for icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <style>
@@ -91,12 +99,13 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
   </nav>
 
   <!-- PRODUCTS HEADER -->
-  <header class="text-center text-white py-5 bg-dark" style="background:url('https://picsum.photos/1200/400?products') center/cover no-repeat;">
+  <header class="text-center text-white d-flex align-items-center justify-content-center" 
+        style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1555529771-835f59fc5efe?q=80&w=2070&auto=format&fit=crop'); background-size: cover; background-position: center; height: 350px; border-radius: 0 0 50px 50px;">
     <div class="container">
-      <h1 class="display-4">Our Products</h1>
-      <p class="lead">Browse our selection of premium items</p>
+        <h1 class="display-3 fw-bold mb-2" style="font-family: var(--font-heading); letter-spacing: 1px;">Our Collection</h1>
+        <p class="lead fs-4 text-light">Curated vintage finds for your unique style</p>
     </div>
-  </header>
+</header>
 
   <!-- PRODUCTS LIST -->
   <section class="py-5">
@@ -173,7 +182,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
             </div>
             <div class="col-md-6">
                 <h2 id="modalProductName" class="fw-bold mb-2"></h2>
-                <h3 class="text-primary fw-bold mb-3">$<span id="modalProductPrice"></span></h3>
+                <h3 class="text-primary fw-bold mb-3">₱<span id="modalProductPrice"></span></h3>
                 
                 <p id="modalProductDescription" class="text-muted mb-4" style="line-height: 1.8;"></p>
                 
@@ -247,7 +256,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
 
   <!-- FOOTER -->
   <footer class="bg-dark text-white text-center py-3">
-    <p class="mb-0">© 2025 Shine | Designed for demo purposes</p>
+    <p class="mb-0">© 2026 Shine | Designed for Web Development</p>
   </footer>
 
   <!-- Bootstrap JS -->
@@ -636,7 +645,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
                                             <p class="card-text text-muted flex-grow-1 small">
                                                 ${product.description ? product.description.substring(0, 60) + '...' : ''}
                                             </p>
-                                            <p class="card-text fs-5 fw-bold text-primary mb-3">$${price.toFixed(2)}</p>
+                                            <p class="card-text fs-5 fw-bold text-primary mb-3">₱${price.toFixed(2)}</p>
                                             
                                             <div class="mt-auto d-flex gap-2">
                                                 <button 

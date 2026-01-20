@@ -28,7 +28,7 @@ if (!isset($_SESSION['logged_in']) || $_SESSION['role'] !== 'admin') {
 </head>
 <body>
 
-<nav class="navbar navbar-dark bg-dark mb-4">
+<nav class="navbar navbar-dark mb-4" style="background-color: #7a9e7e;">
   <div class="container-fluid px-4">
     <span class="navbar-brand mb-0 h1">Shine Admin Panel</span>
     <div class="d-flex align-items-center">

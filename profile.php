@@ -37,12 +37,19 @@ $conn->close();
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Profile - Shine</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
   <link href="./node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-</head>
-<body class="bg-light">
 
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <link rel="stylesheet" href="styles.css"> 
+</head>
+<body style="background-color: var(--shine-bg);">
+
+  <nav class="navbar navbar-expand-lg navbar-light sticky-top">
     <div class="container">
       <a class="navbar-brand" href="bootstrap.php">Shine</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -53,7 +60,7 @@ $conn->close();
               <li class="nav-item"><a class="nav-link" href="bootstrap.php">Home</a></li>
               <li class="nav-item"><a class="nav-link" href="Products.php">Products</a></li>
               <li class="nav-item"><a class="nav-link" href="About.php">About</a></li>
-                <li class="nav-item"><a class="nav-link" href="Contact.php">Contact</a></li>
+              <li class="nav-item"><a class="nav-link" href="Contact.php">Contact</a></li>
           </ul>
           <ul class="navbar-nav ms-auto">
               <li class="nav-item">
@@ -77,61 +84,72 @@ $conn->close();
     </div>
   </nav>
 
-  <div class="container py-5">
+  <header class="text-center text-white d-flex align-items-center justify-content-center mb-5" 
+        style="background: linear-gradient(rgba(122, 158, 126, 0.9), rgba(122, 158, 126, 0.7)), url('https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2070&auto=format&fit=crop'); background-size: cover; background-position: center; height: 250px; border-radius: 0 0 50px 50px;">
+    <div class="container">
+        <h1 class="display-4 fw-bold" style="font-family: var(--font-heading);">Welcome Back, <?php echo htmlspecialchars($user['first_name']); ?>!</h1>
+        <p class="lead text-white-50">Manage your details and track your vintage finds.</p>
+    </div>
+  </header>
+
+  <div class="container pb-5">
     <div class="row g-4">
         
         <div class="col-lg-4">
-            <div class="card shadow-sm border-0">
-                <div class="card-header bg-white py-3">
-                    <h5 class="mb-0 text-primary"><i class="fas fa-user-circle me-2"></i>My Details</h5>
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-white py-3 border-bottom-0">
+                    <h5 class="mb-0" style="color: var(--shine-primary); font-family: var(--font-heading);"><i class="fas fa-user-circle me-2"></i>My Details</h5>
                 </div>
                 <div class="card-body">
                     <form id="profileForm">
                         <div class="mb-3">
-                            <label class="form-label">Email (Read-only)</label>
-                            <input type="text" class="form-control bg-light" value="<?php echo htmlspecialchars($user['email']); ?>" readonly>
+                            <label class="form-label text-muted small">Email (Read-only)</label>
+                            <input type="text" class="form-control bg-light border-0" value="<?php echo htmlspecialchars($user['email']); ?>" readonly>
                         </div>
                         <div class="row g-2 mb-3">
                             <div class="col-6">
-                                <label class="form-label">First Name</label>
+                                <label class="form-label text-muted small">First Name</label>
                                 <input type="text" class="form-control" name="first_name" value="<?php echo htmlspecialchars($user['first_name']); ?>" required>
                             </div>
                             <div class="col-6">
-                                <label class="form-label">Last Name</label>
+                                <label class="form-label text-muted small">Last Name</label>
                                 <input type="text" class="form-control" name="last_name" value="<?php echo htmlspecialchars($user['last_name']); ?>" required>
                             </div>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Contact Number</label>
+                            <label class="form-label text-muted small">Contact Number</label>
                             <input type="text" class="form-control" name="contact_number" value="<?php echo htmlspecialchars($user['contact_number']); ?>" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Home Address</label>
+                            <label class="form-label text-muted small">Home Address</label>
                             <textarea class="form-control" name="home_address" rows="3" required><?php echo htmlspecialchars($user['home_address']); ?></textarea>
                         </div>
                         
-                        <hr>
-                        <p class="text-muted small">Change Password (Optional)</p>
+                        <div class="my-4 border-top"></div>
+                        
+                        <p class="text-muted small mb-2">Change Password (Optional)</p>
                         <div class="mb-3">
                             <input type="password" class="form-control" name="new_password" placeholder="New Password">
                         </div>
 
-                        <button type="submit" class="btn btn-primary w-100">Save Changes</button>
+                        <button type="submit" class="btn btn-primary w-100 py-2">Save Changes</button>
                     </form>
                 </div>
             </div>
         </div>
 
         <div class="col-lg-8">
-            <div class="card shadow-sm border-0">
-                <div class="card-header bg-white py-3">
-                    <h5 class="mb-0 text-primary"><i class="fas fa-box-open me-2"></i>Order History</h5>
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-white py-3 border-bottom-0 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0" style="color: var(--shine-primary); font-family: var(--font-heading);"><i class="fas fa-box-open me-2"></i>Order History</h5>
+                    <span class="badge bg-light text-dark border">Total Orders: <?php echo count($orders); ?></span>
                 </div>
                 <div class="card-body p-0">
                     <?php if (empty($orders)): ?>
                         <div class="text-center py-5">
-                            <p class="text-muted mb-0">You haven't placed any orders yet.</p>
-                            <a href="Products.php" class="btn btn-link">Start Shopping</a>
+                            <div class="mb-3 text-muted" style="font-size: 3rem;"><i class="fas fa-shopping-bag"></i></div>
+                            <p class="text-muted mb-3">You haven't placed any orders yet.</p>
+                            <a href="Products.php" class="btn btn-outline-primary">Start Shopping</a>
                         </div>
                     <?php else: ?>
                         <div class="table-responsive">
@@ -148,16 +166,17 @@ $conn->close();
                                 <tbody>
                                     <?php foreach ($orders as $order): ?>
                                     <tr>
-                                        <td class="ps-4 fw-bold">#<?php echo $order['order_id']; ?></td>
+                                        <td class="ps-4 fw-bold text-muted">#<?php echo $order['order_id']; ?></td>
                                         <td><?php echo date('M d, Y', strtotime($order['created_at'])); ?></td>
-                                        <td>$<?php echo number_format($order['total_amount'], 2); ?></td>
+                                        <td class="fw-bold" style="color: var(--shine-primary);">₱<?php echo number_format($order['total_amount'], 2); ?></td>
                                         <td>
                                             <?php 
                                                 $status = $order['order_status'];
+                                                // Custom Badge Colors matching theme
                                                 $badgeClass = match($status) {
                                                     'Pending' => 'bg-warning text-dark',
-                                                    'Shipped', 'Completed' => 'bg-success',
-                                                    'Cancelled' => 'bg-danger',
+                                                    'Shipped', 'Completed' => 'bg-success', // Uses our Sage Green from styles.css
+                                                    'Cancelled' => 'bg-danger', // Uses our Muted Red from styles.css
                                                     default => 'bg-secondary'
                                                 };
                                             ?>
@@ -183,11 +202,11 @@ $conn->close();
   <div class="modal fade" id="userOrderModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Order Items</h5>
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold" style="font-family: var(--font-heading);">Order Details</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body">
+            <div class="modal-body pt-3">
                 <div id="modalOrderContent" class="text-center">Loading...</div>
             </div>
         </div>
@@ -241,41 +260,43 @@ $conn->close();
             });
         });
 
-        // 2. Handle "View Items" Click (Reuse Admin API logic)
+        // 2. Handle "View Items" Click
         $('.view-order-btn').on('click', function() {
             const orderId = $(this).data('id');
             const modal = new bootstrap.Modal(document.getElementById('userOrderModal'));
             modal.show();
             
-            // Re-using the admin API to fetch items is fine since we are just reading order items
-            // But strict security would suggest making a 'user_order_api.php'. 
-            // For now, let's assume we can fetch data cleanly.
-            
-            // To be cleaner, let's just make a quick inline fetch here or create a new user-facing API.
-            // Since we didn't create a 'user_order_api.php', we can actually use 'admin_order_api.php' 
-            // IF we removed the admin check. But we shouldn't do that.
-            
-            // ALTERNATIVE: Let's just create a quick fetch inside profile.php? No, cleaner to have separate file.
-            // Solution: We will create a simple 'user_order_details.php' for this modal below.
-            
             $.get('user_order_details.php?order_id=' + orderId, function(data) {
-                let html = '<ul class="list-group list-group-flush text-start">';
+                let html = '<ul class="list-group list-group-flush text-start mb-3">';
                 data.items.forEach(item => {
                     html += `
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <li class="list-group-item d-flex justify-content-between align-items-center border-0 px-0">
                             <div class="d-flex align-items-center">
-                                <img src="${item.product_image}" style="width:40px; height:40px; object-fit:cover;" class="rounded me-2">
+                                <img src="${item.product_image}" style="width:50px; height:50px; object-fit:cover; border-radius: 8px;" class="me-3 shadow-sm">
                                 <div>
-                                    <h6 class="mb-0 small">${item.name}</h6>
+                                    <h6 class="mb-0 fw-bold">${item.name}</h6>
                                     <small class="text-muted">Qty: ${item.quantity}</small>
                                 </div>
                             </div>
-                            <span class="small fw-bold">$${(item.quantity * item.price_at_purchase).toFixed(2)}</span>
+                            <span class="fw-bold" style="color: var(--shine-primary);">₱${(item.quantity * item.price_at_purchase).toFixed(2)}</span>
                         </li>
                     `;
                 });
                 html += '</ul>';
-                html += `<div class="mt-3 text-end fw-bold border-top pt-2">Total: $${parseFloat(data.info.total_amount).toFixed(2)}</div>`;
+                
+                // Add Total and Shipping Info
+                html += `
+                    <div class="bg-light p-3 rounded">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="text-muted">Payment:</span>
+                            <span class="fw-bold">${data.info.payment_method}</span>
+                        </div>
+                        <div class="d-flex justify-content-between border-top pt-2 mt-2">
+                            <span class="fw-bold">Total Amount:</span>
+                            <span class="fw-bold fs-5 text-success">₱${parseFloat(data.info.total_amount).toFixed(2)}</span>
+                        </div>
+                    </div>
+                `;
                 
                 $('#modalOrderContent').html(html);
             }, 'json');
