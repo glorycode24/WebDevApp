@@ -11,7 +11,7 @@ $dbname = "webappdata";
 
 $conn = new mysqli($servername, $username, $password, $dbname);
 
-$action = $_GET['action'] ?? '';
+$action = $_REQUEST['action'] ?? '';
 $response = ['success' => false, 'message' => 'Invalid action.'];
 
 switch ($action) {
@@ -30,6 +30,7 @@ switch ($action) {
             $stmt = $conn->prepare($sql);
             $stmt->bind_param("sdiss", $name, $price, $stock, $desc, $product_image);
         } else { // update
+            $product_id = $_POST['product_id'] ?? $_POST['id'] ?? null;
             $sql = "UPDATE products SET name=?, price=?, stock_quantity=?, description=?, product_image=? WHERE product_id=?";
             $stmt = $conn->prepare($sql);
             $stmt->bind_param("sdissi", $name, $price, $stock, $desc, $product_image, $product_id);
@@ -44,17 +45,32 @@ switch ($action) {
         break;
 
     case 'delete':
-        $product_id = $_POST['product_id'];
-        $sql = "DELETE FROM products WHERE product_id=?";
-        $stmt = $conn->prepare($sql);
-        $stmt->bind_param("i", $product_id);
+        // Check for BOTH 'product_id' AND 'id'
+        $product_id = $_POST['product_id'] ?? $_POST['id'] ?? null;
 
-        if ($stmt->execute()) {
-            $response = ['success' => true, 'message' => 'Product deleted successfully.'];
+        if($product_id) {
+            $sql = "DELETE FROM products WHERE product_id=?";
+            $stmt = $conn->prepare($sql);
+            $stmt->bind_param("i", $product_id);
+
+            try {
+                if ($stmt->execute()) {
+                    $response = ['success' => true, 'message' => 'Product deleted successfully.'];
+                } else {
+                    $response = ['success' => false, 'message' => 'Database Error: ' . $stmt->error];
+                }
+            } catch (mysqli_sql_exception $e) {
+                // Error 1451 is the MySQL code for "Foreign Key Constraint Fails"
+                if ($e->getCode() == 1451) {
+                    $response = ['success' => false, 'message' => 'Cannot delete: This product is part of an existing customer order.'];
+                } else {
+                    $response = ['success' => false, 'message' => 'System Error: ' . $e->getMessage()];
+                }
+            }
+            $stmt->close();
         } else {
-            $response = ['success' => false, 'message' => 'Database Error: ' . $stmt->error];
+            $response = ['success' => false, 'message' => 'No Product ID provided.'];
         }
-        $stmt->close();
         break;
 }
 

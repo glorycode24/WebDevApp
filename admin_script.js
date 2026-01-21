@@ -123,24 +123,56 @@ $(document).ready(function() {
     // --- DELETE PRODUCT LOGIC ---
     let productToDelete = null;
 
-    // 1. Click Delete -> Show Confirmation Modal
+    // 1. Click Trash Icon (Matches the .deleteBtn class in your table)
     $('#productTable tbody').on('click', '.deleteBtn', function() {
+        // Get the ID from the button's data-id attribute
         productToDelete = $(this).data('id');
-        new bootstrap.Modal(document.getElementById('deleteProductConfirmModal')).show();
+        
+        console.log("Delete requested for Product ID:", productToDelete); // Debugging
+
+        // Show the Confirmation Modal
+        const modalEl = document.getElementById('deleteProductConfirmModal');
+        const modal = new bootstrap.Modal(modalEl);
+        modal.show();
     });
 
-    // 2. Click "Delete" inside Modal -> Perform Action
+    // 2. Click "Delete" inside the Modal
     $('#confirmDeleteProductBtn').click(function() {
         if(productToDelete) {
-            $.post('product_action.php?action=delete', {product_id: productToDelete}, function(res) {
-                // Hide Confirm Modal
-                bootstrap.Modal.getInstance(document.getElementById('deleteProductConfirmModal')).hide();
-                productTable.ajax.reload();
+            const btn = $(this);
+            const originalText = btn.text();
+            
+            // Disable button to indicate loading
+            btn.prop('disabled', true).text('Deleting...');
+
+            // Send request to server
+            // We send 'id' because that is usually what product_action.php expects
+            $.post('product_action.php', { 
+                action: 'delete', 
+                id: productToDelete 
+            }, function(res) {
                 
-                // Show Feedback
-                if(res.success) showAdminMessage("Deleted", res.message, true);
-                else showAdminMessage("Error", res.message, false);
-            }, 'json');
+                // Hide Modal
+                const modalEl = document.getElementById('deleteProductConfirmModal');
+                const modal = bootstrap.Modal.getInstance(modalEl);
+                if(modal) modal.hide();
+                
+                // Reset Button
+                btn.prop('disabled', false).text(originalText);
+
+                // Handle Success/Error
+                if(res.success) {
+                    // Refresh the table automatically
+                    productTable.ajax.reload(); 
+                    showAdminMessage("Deleted!", res.message, true);
+                } else {
+                    showAdminMessage("Error", res.message, false);
+                }
+            }, 'json')
+            .fail(function() {
+                alert("Server connection failed.");
+                btn.prop('disabled', false).text(originalText);
+            });
         }
     });
 
