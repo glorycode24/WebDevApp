@@ -28,7 +28,7 @@ function get_cart_item_count() {
 
     // Check connection
     if ($conn->connect_error) {
-        error_log("Database Connection Failed for Cart Count: " . $conn->connect_error);
+        error_log("Database Connection Failed for Bag Count: " . $conn->connect_error);
         return 0;
     }
 
@@ -37,7 +37,7 @@ function get_cart_item_count() {
     
     $stmt = $conn->prepare($sql);
     if (!$stmt) {
-        error_log("Cart Count Prepare Failed: " . $conn->error);
+        error_log("Bag Count Prepare Failed: " . $conn->error);
         $conn->close();
         return 0;
     }
@@ -45,7 +45,7 @@ function get_cart_item_count() {
     $stmt->bind_param("i", $user_id);
     
     if (!$stmt->execute()) {
-        error_log("Cart Count Execute Failed: " . $stmt->error);
+        error_log("Bag Count Execute Failed: " . $stmt->error);
         $stmt->close();
         $conn->close();
         return 0;

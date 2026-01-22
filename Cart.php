@@ -41,14 +41,14 @@ function get_user_cart_items($user_id) {
 
     $stmt = $conn->prepare($sql);
     if (!$stmt) {
-        error_log("Cart Fetch SQL Prepare Failed: " . $conn->error);
+        error_log("Bag Fetch SQL Prepare Failed: " . $conn->error);
         $conn->close();
         return [];
     }
 
     $stmt->bind_param("i", $user_id);
     if (!$stmt->execute()) {
-        error_log("Cart Fetch SQL Execute Failed: " . $stmt->error);
+        error_log("Bag Fetch SQL Execute Failed: " . $stmt->error);
         $stmt->close();
         $conn->close();
         return [];
@@ -72,9 +72,17 @@ $cart_total = 0.00; // Initialize cart total
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cart - Shine</title>
+  <title>Bag - Recur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
   <!-- Bootstrap CSS (comment out to see plain HTML) -->
 <link href="./node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="./node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+
   <!-- Font Awesome for icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <style>
@@ -87,11 +95,11 @@ $cart_total = 0.00; // Initialize cart total
   </style>
 </head>
 <body>
-
+  
   <!-- NAVBAR -->
   <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
-      <a class="navbar-brand" href="bootstrap.php">Shine</a>
+      <a class="navbar-brand" href="bootstrap.php">Recur</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -106,8 +114,8 @@ $cart_total = 0.00; // Initialize cart total
                     <!-- CART LINK WITH DYNAMIC COUNT -->
                     <li class="nav-item">
   <a class="nav-link active position-relative" href="Cart.php">
-    <i class="fas fa-shopping-cart"></i> Cart
-    <!-- Dynamic Cart Count Badge -->
+    <i class="fas fa-shopping-bag"></i> Bag
+    <!-- Dynamic Bag Count Badge -->
     <span class="badge rounded-pill bg-danger position-absolute top-0 start-100 translate-middle">
       <?php echo $cart_item_count; ?>
     </span>
@@ -119,11 +127,13 @@ $cart_total = 0.00; // Initialize cart total
             <!-- Logged In User Links -->
             <li class="nav-item dropdown">
               <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                Welcome, <?php echo htmlspecialchars($_SESSION['user_name']); ?>!
+                Welcome, <?php echo htmlspecialchars($_SESSION['user_name'] ?? 'User'); ?>!
               </a>
               <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                <li><a class="dropdown-item" href="logout_handler.php">Logout</a></li>
-              </ul>
+    <li><a class="dropdown-item" href="profile.php">My Profile</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="logout_handler.php">Logout</a></li>
+</ul>
             </li>
           <?php else: ?>
             <!-- Guest Links -->
@@ -145,93 +155,111 @@ $cart_total = 0.00; // Initialize cart total
   </nav>
 
   <!-- CART HEADER -->
-  <header class="text-center text-white py-5 bg-dark" style="background:url('https://picsum.photos/1200/400?cart') center/cover no-repeat;">
+  <header class="text-center text-white d-flex align-items-center justify-content-center" 
+        style="background: linear-gradient(rgba(122, 158, 126, 0.9), rgba(122, 158, 126, 0.7)), url('https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2070&auto=format&fit=crop'); background-size: cover; background-position: center; height: 300px; border-radius: 0 0 50px 50px; margin-bottom: 3rem;">
     <div class="container">
-      <h1 class="display-4">Your Shopping Cart</h1>
-      <p class="lead">Review your selected items and proceed to checkout</p>
+        <h1 class="display-3 fw-bold mb-2" style="font-family: var(--font-heading);">Your Shopping Bag</h1>
+        <p class="lead fs-4 text-white-50">Review your sustainable finds.</p>
     </div>
-  </header>
+</header>
 
   <!-- CART CONTENT -->
-  <div class="container my-5">
-    <h1 class="mb-4 text-center">Your Shopping Cart</h1>
+  <div class="container pb-5">
     <div id="cart-message" class="alert d-none" role="alert"></div>
 
     <?php if (empty($cart_items)): ?>
-        <div class="card shadow-sm p-5 text-center">
-            <i class="fas fa-box-open fa-3x text-secondary mb-3"></i>
-            <p class="lead">Your cart is empty!</p>
-            <a href="Products.php" class="btn btn-primary mt-3 w-50 mx-auto">Start Shopping</a>
+        <div class="card shadow-sm border-0 rounded-4 p-5 text-center">
+            <div class="mb-3 text-muted"><i class="fas fa-shopping-bag fa-4x"></i></div>
+            <h3 class="fw-bold" style="font-family: var(--font-heading);">Your bag is empty</h3>
+            <p class="text-muted">Looks like you haven't found your treasures yet.</p>
+            <a href="Products.php" class="btn btn-primary mt-3 px-5 rounded-pill">Start Shopping</a>
         </div>
     <?php else: ?>
-        <div class="table-responsive bg-white shadow-sm p-4">
-            <table class="table align-middle">
-                <thead>
-                    <tr>
-                        <th scope="col">Product</th>
-                        <th scope="col" class="text-center">Price</th>
-                        <th scope="col" class="text-center">Quantity</th>
-                        <th scope="col" class="text-end">Subtotal</th>
-                        <th scope="col"></th>
-                    </tr>
-                </thead>
-                <tbody id="cart-table-body">
-                    <?php foreach ($cart_items as $item): 
-                        $subtotal = $item['quantity'] * $item['price'];
-                        $cart_total += $subtotal;
-                    ?>
-                    <tr id="cart-item-<?php echo $item['product_id']; ?>" data-product-id="<?php echo $item['product_id']; ?>" data-price="<?php echo htmlspecialchars($item['price']); ?>">
-                        <td>
-                            <div class="d-flex align-items-center">
-                                <img src="<?php echo htmlspecialchars($item['product_image'] ?? 'https://placehold.co/80x80/007bff/ffffff?text=Product'); ?>" 
-                                     alt="<?php echo htmlspecialchars($item['name']); ?>" class="cart-img me-3" onerror="this.onerror=null;this.src='https://placehold.co/80x80/007bff/ffffff?text=Product';">
-                                <div>
-                                    <h6 class="mb-0"><?php echo htmlspecialchars($item['name']); ?></h6>
-                                    <small class="text-muted">In stock: <?php echo htmlspecialchars($item['stock_quantity']); ?></small>
+        <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+            <div class="card-header bg-white py-3 border-bottom">
+                <h5 class="mb-0" style="color: var(--shine-primary); font-family: var(--font-heading);">
+                    <i class="fas fa-list me-2"></i>Items in your bag
+                </h5>
+            </div>
+            <div class="table-responsive">
+                <table class="table align-middle mb-0 table-hover">
+                    <thead class="bg-light">
+                        <tr>
+                            <th scope="col" class="ps-4 py-3">Product</th>
+                            <th scope="col" class="text-center py-3">Price</th>
+                            <th scope="col" class="text-center py-3">Quantity</th>
+                            <th scope="col" class="text-end py-3">Subtotal</th>
+                            <th scope="col" class="pe-4 py-3"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart-table-body" class="bg-white">
+                        <?php foreach ($cart_items as $item): 
+                            $subtotal = $item['quantity'] * $item['price'];
+                            $cart_total += $subtotal;
+                        ?>
+                        <tr id="cart-item-<?php echo $item['product_id']; ?>" data-product-id="<?php echo $item['product_id']; ?>" data-price="<?php echo htmlspecialchars($item['price']); ?>">
+                            <td class="ps-4 py-3">
+                                <div class="d-flex align-items-center">
+                                    <img src="<?php echo htmlspecialchars($item['product_image'] ?? 'https://placehold.co/80x80?text=No+Image'); ?>" 
+                                         alt="Product" class="rounded shadow-sm me-3" 
+                                         style="width: 70px; height: 70px; object-fit: cover;"
+                                         onerror="this.src='https://placehold.co/80?text=No+Img';">
+                                    <div>
+                                        <h6 class="mb-1 fw-bold"><?php echo htmlspecialchars($item['name']); ?></h6>
+                                        <span class="badge bg-light text-muted border">Stock: <?php echo htmlspecialchars($item['stock_quantity']); ?></span>
+                                    </div>
                                 </div>
-                            </div>
-                        </td>
-                        <td class="text-center">$<span class="product-price"><?php echo number_format($item['price'], 2); ?></span></td>
-                        <td class="text-center">
-                            <div class="d-flex justify-content-center align-items-center">
-                                <button class="btn btn-sm btn-outline-secondary decrease-qty" data-product-id="<?php echo $item['product_id']; ?>" type="button" aria-label="Decrease quantity">-</button>
-                                <input type="number" 
-                                       class="form-control qty-input mx-1" 
-                                       value="<?php echo htmlspecialchars($item['quantity']); ?>" 
-                                       min="1" 
-                                       max="<?php echo htmlspecialchars($item['stock_quantity']); ?>"
-                                       data-product-id="<?php echo $item['product_id']; ?>"
-                                       onchange="updateCartItem(this)">
-                                <button class="btn btn-sm btn-outline-secondary increase-qty" data-product-id="<?php echo $item['product_id']; ?>" type="button" aria-label="Increase quantity">+</button>
-                            </div>
-                        </td>
-                        <td class="text-end fw-bold">$<span class="item-subtotal-display" id="subtotal-<?php echo $item['product_id']; ?>"><?php echo number_format($subtotal, 2); ?></span></td>
-                        <td>
-                            <button class="btn btn-outline-danger btn-sm remove-item" data-product-id="<?php echo $item['product_id']; ?>" aria-label="Remove item">
-                                <i class="fas fa-trash"></i>
-                            </button>
-                        </td>
-                    </tr>
-                    <?php endforeach; ?>
-                </tbody>
-                <tfoot>
-                    <tr>
-                        <th colspan="3" class="text-end">Total</th>
-                        <th class="text-end fw-bold fs-5">$<span id="cart-total-display"><?php echo number_format($cart_total, 2); ?></span></th>
-                        <th></th>
-                    </tr>
-                </tfoot>
-            </table>
-        </div>
-        
-        <div class="d-flex justify-content-end mt-4">
-            <a href="Products.php" class="btn btn-secondary me-2">Continue Shopping</a>
-            <button class="btn btn-success" id="checkout-button">
-                <i class="fas fa-credit-card me-2"></i> Checkout ($<span id="checkout-total-display"><?php echo number_format($cart_total, 2); ?></span>)
-            </button>
+                            </td>
+                            <td class="text-center">₱<span class="product-price"><?php echo number_format($item['price'], 2); ?></span></td>
+                            <td class="text-center">
+                                <div class="d-flex justify-content-center align-items-center bg-light rounded-pill p-1 d-inline-flex border">
+                                    <button class="btn btn-sm btn-link text-decoration-none text-dark decrease-qty" data-product-id="<?php echo $item['product_id']; ?>"><i class="fas fa-minus small"></i></button>
+                                    <input type="number" 
+                                           class="form-control form-control-sm qty-input border-0 bg-transparent text-center p-0" 
+                                           style="width: 40px;"
+                                           value="<?php echo htmlspecialchars($item['quantity']); ?>" 
+                                           min="1" 
+                                           max="<?php echo htmlspecialchars($item['stock_quantity']); ?>"
+                                           data-product-id="<?php echo $item['product_id']; ?>"
+                                           onchange="updateCartItem(this)">
+                                    <button class="btn btn-sm btn-link text-decoration-none text-dark increase-qty" data-product-id="<?php echo $item['product_id']; ?>"><i class="fas fa-plus small"></i></button>
+                                </div>
+                            </td>
+                            <td class="text-end fw-bold" style="color: var(--shine-primary);">₱<span class="item-subtotal-display" id="subtotal-<?php echo $item['product_id']; ?>"><?php echo number_format($subtotal, 2); ?></span></td>
+                            <td class="pe-4 text-end">
+                                <button class="btn btn-link text-danger p-0 remove-item" data-product-id="<?php echo $item['product_id']; ?>" title="Remove">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="card-footer bg-white p-4 border-top">
+                <div class="row align-items-center">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <a href="Products.php" class="text-decoration-none text-muted">
+                            <i class="fas fa-arrow-left me-2"></i>Continue Shopping
+                        </a>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <div class="d-flex justify-content-between justify-content-md-end align-items-center mb-3">
+                            <span class="text-muted me-3">Grand Total:</span>
+                            <span class="display-6 fw-bold" style="color: var(--shine-primary); font-size: 1.5rem;">
+                                ₱<span id="cart-total-display"><?php echo number_format($cart_total, 2); ?></span>
+                            </span>
+                        </div>
+                        <a href="checkout.php" class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm">
+                            Checkout <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
     <?php endif; ?>
-  </div>
+</div>
 
   <!-- LOGIN MODAL -->
   <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
@@ -319,10 +347,28 @@ $cart_total = 0.00; // Initialize cart total
     </div>
   </div>
 </div>
+<!-- CART PRODUCT REMOVAL CONFIRMATION MODAL -->
+ <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Remove Item</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        Are you sure you want to remove this item from your cart?
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Remove Item</button>
+      </div>
+    </div>
+  </div>
+</div>
 
   <!-- FOOTER -->
   <footer class="bg-dark text-white text-center py-3">
-    <p class="mb-0">© 2025 Shine | Designed for demo purposes</p>
+    <p class="mb-0">© 2026 Recur | Designed for demo purposes</p>
   </footer>
 
   <!-- Bootstrap JS -->
@@ -387,16 +433,9 @@ $cart_total = 0.00; // Initialize cart total
         }
     }
 
-    /**
-     * Handles the AJAX call to update the cart in the database.
-     * @param {number} productId The ID of the product.
-     * @param {string} action The action: 'update', 'remove'.
-     * @param {number} quantity The new quantity (for 'update' action).
-     * @param {HTMLInputElement} inputEl The quantity input element (for 'update' action).
-     */
     function processCartAction(productId, action, quantity = 0, inputEl = null) {
         if (processingProducts.has(productId)) {
-            showCartMessage("Please wait for the current action to finish.", false);
+            showCartMessage("Please wait...", false);
             return;
         }
         
@@ -404,9 +443,13 @@ $cart_total = 0.00; // Initialize cart total
         const $row = $(`#cart-item-${productId}`);
         const productPrice = parseFloat($row.data('price'));
         
-        // Disable row controls while processing
-        $row.find('button, input').prop('disabled', true);
-        $row.addClass('table-active');
+        // --- FIX: Only disable buttons, NOT the input box ---
+        // This prevents the input from flickering gray/blue while typing
+        $row.find('button').prop('disabled', true);
+        if (inputEl) {
+             // Optional: Make it read-only briefly instead of disabled to keep the style
+             $(inputEl).prop('readonly', true);
+        }
 
         const formData = new FormData();
         formData.append('product_id', productId);
@@ -420,9 +463,7 @@ $cart_total = 0.00; // Initialize cart total
         })
         .then(response => {
             if (!response.ok) {
-                // Try to read JSON error first
                 return response.json().catch(() => {
-                    // Fallback to reading text if JSON fails
                     return response.text().then(text => ({ success: false, message: text || 'Server error.' }));
                 }).then(json => { throw new Error(json.message) });
             }
@@ -430,48 +471,49 @@ $cart_total = 0.00; // Initialize cart total
         })
         .then(data => {
             if (data.success) {
-                showCartMessage(data.message, true);
+                // Only show toast for "add" or significant events, 
+                // typically we don't show a toast for every single +/- click to keep it clean.
+                // But if you want it, keep showCartMessage.
+                // showCartMessage(data.message, true); 
+                
                 updateCartCount(data.total_items);
                 
                 if (action === 'remove') {
-                    // Remove the entire row
                     $row.fadeOut(300, function() { 
                         $(this).remove(); 
                         recalculateCartTotal(); 
-                        // Show empty cart message if no rows left
                         if ($('#cart-table-body').children('tr').length === 0) {
-                            // Reload the page to display the empty cart message correctly
                             window.location.reload(); 
                         }
                     });
                 } else if (action === 'update') {
-                    // Update quantity display and subtotal
                     const newQty = parseInt(data.new_quantity);
                     const newSubtotal = newQty * productPrice;
                     
                     if (inputEl) {
-                        inputEl.value = newQty; // Ensure the input reflects the server's final value
+                        inputEl.value = newQty; 
+                        // Remove readonly now that we are done
+                        $(inputEl).prop('readonly', false);
+                        // Restore focus to input if lost (helps if user is typing fast)
+                        inputEl.focus(); 
                     }
                     $row.find('.item-subtotal-display').text(newSubtotal.toFixed(2));
                     recalculateCartTotal();
                     
-                    // Re-enable controls
-                    $row.find('button, input').prop('disabled', false);
-                    $row.removeClass('table-active');
+                    // Re-enable buttons
+                    $row.find('button').prop('disabled', false);
                 }
                 
             } else {
-                showCartMessage("Cart Error: " + data.message, false);
-                // Re-enable controls on error
-                $row.find('button, input').prop('disabled', false);
-                $row.removeClass('table-active');
+                showCartMessage(data.message, false);
+                $row.find('button').prop('disabled', false);
+                if (inputEl) $(inputEl).prop('readonly', false);
             }
         })
         .catch(error => {
-            showCartMessage("An unknown error occurred: " + error.message, false);
-            // Re-enable controls on network/catch error
-            $row.find('button, input').prop('disabled', false);
-            $row.removeClass('table-active');
+            showCartMessage("Error: " + error.message, false);
+            $row.find('button').prop('disabled', false);
+            if (inputEl) $(inputEl).prop('readonly', false);
         })
         .finally(() => {
             processingProducts.delete(productId);
@@ -537,6 +579,58 @@ $cart_total = 0.00; // Initialize cart total
         });
       }
       
+      $(document).on('click', '.increase-qty', function() {
+        const productId = $(this).data('product-id');
+        const $input = $(this).siblings('.qty-input'); // Find the input box next to the button
+        let currentQty = parseInt($input.val());
+        const maxQty = parseInt($input.attr('max'));
+
+        if (currentQty < maxQty) {
+            const newQty = currentQty + 1;
+            $input.val(newQty); // Update the visual input
+            processCartAction(productId, 'update', newQty, $input[0]); // Send to server
+        } else {
+            showCartMessage(`Cannot add more. Only ${maxQty} in stock.`, false);
+        }
+    });
+
+    $(document).on('click', '.decrease-qty', function() {
+        const productId = $(this).data('product-id');
+        const $input = $(this).siblings('.qty-input');
+        let currentQty = parseInt($input.val());
+
+        if (currentQty > 1) {
+            const newQty = currentQty - 1;
+            $input.val(newQty); // Update the visual input
+            processCartAction(productId, 'update', newQty, $input[0]); // Send to server
+        }
+    });
+
+    // --- FIX 2: Handle "Remove" (Trash Icon) Button ---
+    // Variable to store the ID of the product we want to delete
+    let productToDeleteId = null;
+
+    // 1. When the Trash Icon is clicked -> Open Modal
+    $(document).on('click', '.remove-item', function() {
+        productToDeleteId = $(this).data('product-id'); // Store the ID
+        
+        // Show the Bootstrap modal
+        const deleteModal = new bootstrap.Modal(document.getElementById('deleteModal'));
+        deleteModal.show();
+    });
+
+    // 2. When the "Remove Item" button INSIDE the modal is clicked -> Do the action
+    $('#confirmDeleteBtn').on('click', function() {
+        if (productToDeleteId) {
+            // Perform the AJAX removal
+            processCartAction(productToDeleteId, 'remove');
+            
+            // Hide the modal
+            const modalEl = document.getElementById('deleteModal');
+            const modal = bootstrap.Modal.getInstance(modalEl);
+            modal.hide();
+        }
+    });
     
       // Apply to all password fields
       setupPasswordToggle('toggleLoginPassword', 'loginPassword', 'loginPasswordIcon');

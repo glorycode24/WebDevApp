@@ -15,9 +15,17 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact Us - Shine</title>
+  <title>Contact Us - Recur</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
   <!-- Bootstrap CSS (comment out to see plain HTML) -->
 <link href="./node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="./node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
   <!-- Font Awesome for icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <style>
@@ -34,7 +42,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
   <!-- NAVBAR -->
   <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
-      <a class="navbar-brand" href="bootstrap.php">Shine</a>
+      <a class="navbar-brand" href="bootstrap.php">Recur</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -49,8 +57,8 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
                     <!-- CART LINK WITH DYNAMIC COUNT -->
                     <li class="nav-item">
   <a class="nav-link position-relative" href="Cart.php">
-    <i class="fas fa-shopping-cart"></i> Cart
-    <!-- Dynamic Cart Count Badge -->
+    <i class="fas fa-shopping-bag"></i> Bag
+    <!-- Dynamic Bag Count Badge -->
     <span class="badge rounded-pill bg-danger position-absolute top-0 start-100 translate-middle">
       <?php echo $cart_item_count; ?>
     </span>
@@ -62,11 +70,13 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
             <!-- Logged In User Links -->
             <li class="nav-item dropdown">
               <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                Welcome, <?php echo htmlspecialchars($_SESSION['user_name']); ?>!
+                Welcome, <?php echo htmlspecialchars($_SESSION['user_name'] ?? 'User'); ?>!
               </a>
               <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                <li><a class="dropdown-item" href="logout_handler.php">Logout</a></li>
-              </ul>
+    <li><a class="dropdown-item" href="profile.php">My Profile</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="logout_handler.php">Logout</a></li>
+</ul>
             </li>
           <?php else: ?>
             <!-- Guest Links -->
@@ -88,12 +98,13 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
   </nav>
 
   <!-- CONTACT HEADER -->
-  <header class="text-center text-white py-5 bg-dark" style="background:url('https://picsum.photos/1200/400?contact') center/cover no-repeat;">
+  <header class="text-center text-white d-flex align-items-center justify-content-center" 
+        style="background: linear-gradient(rgba(44, 44, 44, 0.6), rgba(44, 44, 44, 0.6)), url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=2070&auto=format&fit=crop'); background-size: cover; background-position: center; height: 350px; border-radius: 0 0 50px 50px;">
     <div class="container">
-      <h1 class="display-4">Contact Us</h1>
-      <p class="lead">We're here to help! Reach out with any questions or feedback.</p>
+        <h1 class="display-3 fw-bold mb-2" style="font-family: var(--font-heading);">Get in Touch</h1>
+        <p class="lead fs-4 text-light">We'd love to hear from you. Visit us or drop a message!</p>
     </div>
-  </header>
+</header>
 
   <!-- CONTACT FORM -->
   <!-- The outer form tag was redundant and causing issues, removed it. -->
@@ -122,9 +133,9 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
       <div class="row mt-5">
         <div class="col-lg-7 mx-auto text-center">
           <h4>Other Ways to Reach Us</h4>
-          <p class="mb-1"><strong>Email:</strong> support@shine.com</p>
+          <p class="mb-1"><strong>Email:</strong> support@recur.com</p>
           <p class="mb-1"><strong>Phone:</strong> (555) 123-4567</p>
-          <p><strong>Address:</strong> 123 Shine Lane, Laguna, Philippines</p>
+          <p><strong>Address:</strong> 123 Recur Lane, Laguna, Philippines</p>
         </div>
       </div>
     </div>
@@ -235,7 +246,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
 
   <!-- FOOTER -->
   <footer class="bg-dark text-white text-center py-3">
-    <p class="mb-0">© 2025 Shine | Designed for demo purposes</p>
+    <p class="mb-0">© 2026 Recur | Designed for Web Development</p>
   </footer>
 
   <!-- Bootstrap JS -->

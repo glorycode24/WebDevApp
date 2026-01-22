@@ -15,9 +15,17 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Us - Shine</title>
+  <title>About Us - Recur</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
   <!-- Bootstrap CSS (comment out to see plain HTML) -->
 <link href="./node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="./node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
   <!-- Font Awesome for icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <style>
@@ -34,7 +42,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
   <!-- NAVBAR -->
   <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
-      <a class="navbar-brand" href="bootstrap.php">Shine</a>
+      <a class="navbar-brand" href="bootstrap.php">Recur</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -49,8 +57,8 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
                     <!-- CART LINK WITH DYNAMIC COUNT -->
                     <li class="nav-item">
   <a class="nav-link position-relative" href="Cart.php">
-    <i class="fas fa-shopping-cart"></i> Cart
-    <!-- Dynamic Cart Count Badge -->
+    <i class="fas fa-shopping-bag"></i> Bag
+    <!-- Dynamic Bag Count Badge -->
     <span class="badge rounded-pill bg-danger position-absolute top-0 start-100 translate-middle">
       <?php echo $cart_item_count; ?>
     </span>
@@ -62,11 +70,13 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
             <!-- Logged In User Links -->
             <li class="nav-item dropdown">
               <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                Welcome, <?php echo htmlspecialchars($_SESSION['user_name']); ?>!
+                Welcome, <?php echo htmlspecialchars($_SESSION['user_name'] ?? 'User'); ?>!
               </a>
               <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                <li><a class="dropdown-item" href="logout_handler.php">Logout</a></li>
-              </ul>
+    <li><a class="dropdown-item" href="profile.php">My Profile</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="logout_handler.php">Logout</a></li>
+</ul>
             </li>
           <?php else: ?>
             <!-- Guest Links -->
@@ -88,12 +98,17 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
   </nav>
 
   <!-- HERO / ABOUT HEADER -->
-  <header class="text-center text-white py-5 bg-dark" style="background:url('https://picsum.photos/1200/400?about') center/cover no-repeat;">
+ <header class="text-center text-white d-flex align-items-center justify-content-center" 
+        style="background: linear-gradient(rgba(122, 158, 126, 0.8), rgba(122, 158, 126, 0.8)), url('https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?q=80&w=2070&auto=format&fit=crop'); background-size: cover; background-position: center; height: 400px; border-radius: 0 0 50px 50px;">
     <div class="container">
-      <h1 class="display-4">About Shine</h1>
-      <p class="lead">Learn more about our mission, values, and team</p>
+        <span class="badge bg-white text-dark mb-3 px-3 py-2 rounded-pill">EST. 2026</span>
+        <h1 class="display-3 fw-bold mb-3" style="font-family: var(--font-heading);">Our Story</h1>
+        <p class="lead fs-5 text-white w-75 mx-auto">
+            Recur isn't just a store; it's a movement towards sustainable fashion. 
+            We believe every piece of clothing deserves a second chance to shine.
+        </p>
     </div>
-  </header>
+</header>
 
   <!-- ABOUT CONTENT -->
   <section class="py-5">
@@ -102,7 +117,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
         <div class="col-lg-8">
           <h2 class="mb-4 text-center">Who We Are</h2>
           <p>
-            Shine is dedicated to providing premium products for businesses and individuals seeking quality and style. Founded in 2025, our mission is to make shopping easy, enjoyable, and accessible to everyone.
+            Recur is dedicated to providing premium products for businesses and individuals seeking quality and style. Founded in 2025, our mission is to make shopping easy, enjoyable, and accessible to everyone.
           </p>
           <h3 class="mt-5 mb-3">Our Values</h3>
           <ul>
@@ -114,18 +129,18 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
           <h3 class="mt-5 mb-3">Meet the Team</h3>
           <div class="row">
             <div class="col-md-4 text-center mb-4">
-              <img src="https://scontent.fmnl45-2.fna.fbcdn.net/v/t39.30808-1/564724678_789803570535936_6287668310946606898_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=109&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeEi8SYRNyD4qfLqNf2X65Wv5fMqFQ6TgzHl8yoVDpODMUTtORRLHxl9SrjQulZ9W_D8Q8I3WxlRVSQtFn7N8HxI&_nc_ohc=L0odwnn5DrIQ7kNvwHZQMHa&_nc_oc=Adn6MqhuWr_eZtlmzk2fvXT7M31TiXW0J1rpFXDOSU29sZok16L33_oP4bzQ5XMybA4&_nc_zt=24&_nc_ht=scontent.fmnl45-2.fna&_nc_gid=Fq7LR4mcJL3q0caYwmC-qA&oh=00_AfeQQ7PSxmGmNwKBhA_IPXwYBPybYBwHwDFmZYwuEhBcPg&oe=6900FA53" class="rounded-circle mb-2" alt="Team Member 1">
+              <img src="https://scontent.fmnl40-1.fna.fbcdn.net/v/t39.30808-1/591930909_825680580281568_7247925565141214354_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=102&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeH7kdquQl2QS13L1VzRVcQgVn7g5goGQqhWfuDmCgZCqFiqPgcjXx-b9lWmIEH5prk-2vihegFWRdmuGFDe481O&_nc_ohc=e3FCZGuTAE4Q7kNvwFlwUp1&_nc_oc=Adklilp7SNNiiS3Cg3AJnUTo_LpTJ02755rxyhjvRmdpP6ho3Lpkea3Se9AThw1-cZo&_nc_zt=24&_nc_ht=scontent.fmnl40-1.fna&_nc_gid=_lzP7XJNJm2NkKk3xymZLg&oh=00_Afod14BlnY04ncvkRgYNBPTXdiTFEbocQgGDELYSRZxEbA&oe=6977D515" class="rounded-circle mb-2" alt="Team Member 1">
               <h5>John Regienald</h5>
               <p class="text-muted">Founder & CEO</p>
             </div>
             <div class="col-md-4 text-center mb-4">
-              <img src="https://scontent.fmnl45-2.fna.fbcdn.net/v/t39.30808-1/544734926_1759483318012001_2104424727844761203_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=108&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeFVJmMyUHKAGsD0lshXVPyFBhRXDZ2nOW4GFFcNnac5bqQvJWVrddGkm1aCqtgJ6m64_kjEPUZZKTTyLVCF-207&_nc_ohc=3SBtGYSJzYsQ7kNvwHG9KOe&_nc_oc=AdnFUSBB5BTD2Wzsvk8XjFXmt3YjYC7iVkZvypH1PiERARpfw_soBn8aIgZRRlrxL3w&_nc_zt=24&_nc_ht=scontent.fmnl45-2.fna&_nc_gid=TxUfCJQlDvZNbLinyjHWyw&oh=00_AffEhFI3qbEA_nFvxnJSebG6-_C6EmYcxiAghzDzRjzPBQ&oe=6900DBD1" class="rounded-circle mb-2" alt="Team Member 2">
+              <img src="https://scontent.fmnl40-2.fna.fbcdn.net/v/t39.30808-1/544734926_1759483318012001_2104424727844761203_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=108&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeFVJmMyUHKAGsD0lshXVPyFBhRXDZ2nOW4GFFcNnac5bqQvJWVrddGkm1aCqtgJ6m64_kjEPUZZKTTyLVCF-207&_nc_ohc=81AY2bmIKn0Q7kNvwHtBDgK&_nc_oc=Adk_VsTcoRPl9tvhSEda8uJWvcc_FwFWVFfv_Sg69Irwq7ztI-znkc6v5EqUQRtIp-o&_nc_zt=24&_nc_ht=scontent.fmnl40-2.fna&_nc_gid=eAIUJh5tr6sOUvwepbqDrg&oh=00_AfoFqbuMfrB8yqSP0VOrzvyLDjcblmSZgwSVEDt-11zgOg&oe=6977BB11" class="rounded-circle mb-2" alt="Team Member 2">
               <h5>Maria Jobel</h5>
               <p class="text-muted">Head of Operations</p>
             </div>
             <div class="col-md-4 text-center mb-4">
-              <img src="https://scontent.fmnl45-2.fna.fbcdn.net/v/t39.30808-1/545586364_122140666826870248_9067851434944872428_n.jpg?stp=dst-jpg_s100x100_tt6&_nc_cat=109&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeGhCpsVGaojRDq5s4jJfkEE5NGt7PJ3zqnk0a3s8nfOqeEC2K3UNszj4nsDkSVOMsRCyhFzIdWjn0lFEcC1gXQZ&_nc_ohc=0oJv0MYiaYMQ7kNvwFNLnZE&_nc_oc=AdnBF8g1hyqY0rAmOu2lxmQbnm0ubhDoBwaAoaJa-f4-gjga7c5U_7w83Yjfa60_ovI&_nc_ad=z-m&_nc_cid=0&_nc_zt=24&_nc_ht=scontent.fmnl45-2.fna&_nc_gid=hhY6x-4OkOWLpVNKRJP_DQ&oh=00_AfcQtFlcgdQ1AdhmyS1U77rQPdj1taYmxEAHEvOtq772rw&oe=6900A605" class="rounded-circle mb-2" alt="Team Member 3">
-              <h5>Jai Jemira</h5>
+              <img src="https://scontent.fmnl40-1.fna.fbcdn.net/v/t39.30808-1/578820433_122151905678870248_2924641142162495703_n.jpg?stp=c0.9.720.720a_dst-jpg_s200x200_tt6&_nc_cat=104&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeGQrnrmd0liYFzzlJ4nq5NAC_dlYhNn_vEL92ViE2f-8cfyC8CfWr2Q8DTUB65clGYutCCxA-i15D7U0JsqfDm6&_nc_ohc=ZkKDRJ2z6I0Q7kNvwHIKTnN&_nc_oc=AdlQfQryKAhaj9L0dLel4Nukh_uq3c5prAJ5mWTX3mXXrteyRD9pCMQhoKGgrfvhVlQ&_nc_zt=24&_nc_ht=scontent.fmnl40-1.fna&_nc_gid=T-MYbDVDAr9nYt46yG5nnQ&oh=00_Afrys01ouMrkpsEtj-ZKFwRWKabavzBb0mXOsvutZ6RBIA&oe=6977A497" class="rounded-circle mb-2" alt="Team Member 3">
+              <h5>Jemira</h5>
               <p class="text-muted">Customer Success</p>
             </div>
           </div>
@@ -223,7 +238,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
 
   <!-- FOOTER -->
   <footer class="bg-dark text-white text-center py-3">
-    <p class="mb-0">© 2025 Shine | Designed for demo purposes</p>
+    <p class="mb-0">© 2026 Recur | Designed for Web Development</p>
   </footer>
 
   <!-- Bootstrap JS -->

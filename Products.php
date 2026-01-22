@@ -16,9 +16,17 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Products - Shine</title>
+  <title>Products - Recur</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
   <!-- Bootstrap CSS (comment out to see plain HTML) -->
 <link href="./node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="./node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
   <!-- Font Awesome for icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <style>
@@ -35,7 +43,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
   <!-- NAVBAR -->
   <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
-      <a class="navbar-brand" href="bootstrap.php">Shine</a>
+      <a class="navbar-brand" href="bootstrap.php">Recur</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -50,8 +58,8 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
                     <!-- CART LINK WITH DYNAMIC COUNT -->
                     <li class="nav-item">
   <a class="nav-link position-relative" href="Cart.php">
-    <i class="fas fa-shopping-cart"></i> Cart
-    <!-- Dynamic Cart Count Badge -->
+    <i class="fas fa-shopping-bag"></i> Bag
+    <!-- Dynamic Bag Count Badge -->
     <span class="badge rounded-pill bg-danger position-absolute top-0 start-100 translate-middle">
       <?php echo $cart_item_count; ?>
     </span>
@@ -63,11 +71,13 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
             <!-- Logged In User Links -->
             <li class="nav-item dropdown">
               <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                Welcome, <?php echo htmlspecialchars($_SESSION['user_name']); ?>!
+                Welcome, <?php echo htmlspecialchars($_SESSION['user_name'] ?? 'User'); ?>!
               </a>
               <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                <li><a class="dropdown-item" href="logout_handler.php">Logout</a></li>
-              </ul>
+    <li><a class="dropdown-item" href="profile.php">My Profile</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="logout_handler.php">Logout</a></li>
+</ul>
             </li>
           <?php else: ?>
             <!-- Guest Links -->
@@ -89,12 +99,13 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
   </nav>
 
   <!-- PRODUCTS HEADER -->
-  <header class="text-center text-white py-5 bg-dark" style="background:url('https://picsum.photos/1200/400?products') center/cover no-repeat;">
+  <header class="text-center text-white d-flex align-items-center justify-content-center" 
+        style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1555529771-835f59fc5efe?q=80&w=2070&auto=format&fit=crop'); background-size: cover; background-position: center; height: 350px; border-radius: 0 0 50px 50px;">
     <div class="container">
-      <h1 class="display-4">Our Products</h1>
-      <p class="lead">Browse our selection of premium items</p>
+        <h1 class="display-3 fw-bold mb-2" style="font-family: var(--font-heading); letter-spacing: 1px;">Our Collection</h1>
+        <p class="lead fs-4 text-light">Curated vintage finds for your unique style</p>
     </div>
-  </header>
+</header>
 
   <!-- PRODUCTS LIST -->
   <section class="py-5">
@@ -156,6 +167,49 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
       </div>
     </div>
   </div>
+  
+  <!-- PRODUCT DETAILS MODAL -->
+  <div class="modal fade" id="productDetailsModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content border-0 shadow">
+      <div class="modal-header border-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body pb-5">
+        <div class="row g-4">
+            <div class="col-md-6 text-center">
+                <img id="modalProductImage" src="" alt="Product" class="img-fluid rounded shadow-sm" style="max-height: 400px; object-fit: cover;">
+            </div>
+            <div class="col-md-6">
+                <h2 id="modalProductName" class="fw-bold mb-2"></h2>
+                <h3 class="text-primary fw-bold mb-3">₱<span id="modalProductPrice"></span></h3>
+                
+                <p id="modalProductDescription" class="text-muted mb-4" style="line-height: 1.8;"></p>
+                
+                <div class="mb-3">
+                    <span class="badge bg-success" id="modalStockBadge">In Stock</span>
+                    <span class="text-muted ms-2 small">Stock: <span id="modalStockCount"></span></span>
+                </div>
+
+                <div class="d-flex align-items-center mb-4">
+                    <label for="modalQuantity" class="me-3 fw-bold">Quantity:</label>
+                    <input type="number" id="modalQuantity" class="form-control text-center" value="1" min="1" style="width: 80px;">
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button class="btn btn-primary btn-lg buy-now-btn" id="modalBuyNowBtn">
+                        <i class="fas fa-bolt me-2"></i> Buy Now
+                    </button>
+                    <button class="btn btn-outline-secondary btn-lg add-to-cart-btn" id="modalAddToCartBtn">
+                        <i class="fas fa-shopping-bag me-2"></i> Add to Bag
+                    </button>
+                </div>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
   <!-- FORGOT PASSWORD MODAL -->
   <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotPasswordModalLabel" aria-hidden="true">
@@ -202,7 +256,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
 
   <!-- FOOTER -->
   <footer class="bg-dark text-white text-center py-3">
-    <p class="mb-0">© 2025 Shine | Designed for demo purposes</p>
+    <p class="mb-0">© 2026 Recur | Designed for Web Development</p>
   </footer>
 
   <!-- Bootstrap JS -->
@@ -215,25 +269,35 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
   
   <!-- Custom JavaScript for modal interactions -->
   <script>
-    function displayMessage(message, type = 'success') {
-        const container = $('#statusMessageContainer');
-        const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
-        const iconClass = type === 'success' ? 'fa-check-circle' : 'fa-times-circle';
-
-        const alertHtml = `
-            <div class="alert ${alertClass} alert-dismissible fade show d-flex align-items-center" role="alert">
-                <i class="fa ${iconClass} me-2"></i>
-                <div>${message}</div>
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+   function showToast(message, type = 'success') {
+        const toastContainer = document.getElementById('toastContainer');
+        const toastEl = document.createElement('div');
+        const bgClass = type === 'success' ? 'bg-success' : 'bg-danger';
+        
+        toastEl.className = `toast align-items-center text-white ${bgClass} border-0`;
+        toastEl.setAttribute('role', 'alert');
+        toastEl.setAttribute('aria-live', 'assertive');
+        toastEl.setAttribute('aria-atomic', 'true');
+        
+        toastEl.innerHTML = `
+          <div class="d-flex">
+            <div class="toast-body fs-6">
+              ${type === 'success' ? '<i class="fas fa-check-circle me-2"></i>' : '<i class="fas fa-exclamation-circle me-2"></i>'}
+              ${message}
             </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+          </div>
         `;
-        const $alert = $(alertHtml);
-        container.append($alert);
+        
+        toastContainer.appendChild(toastEl);
+        const toast = new bootstrap.Toast(toastEl, { delay: 1500 }); // Auto-close after 1.5 seconds
+        toast.show();
+        toastEl.addEventListener('hidden.bs.toast', () => toastEl.remove());
+    }
 
-        // Auto-close after 5 seconds
-        setTimeout(() => {
-            $alert.alert('close');
-        }, 5000);
+    function updateCartCount(count) {
+        const cartBadge = document.querySelector('.nav-link .badge');
+        if (cartBadge) cartBadge.textContent = count;
     }
 
     $(document).ready(function () {
@@ -541,42 +605,62 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
         }
       });
 
-    const productListContainer = $('#product-list');
+    // --- PRODUCT RENDERING ---
+        const productListContainer = $('#product-list, #featured-product-list'); 
 
-        // --- NEW: Function to fetch and render products via AJAX ---
         function fetchAndRenderProducts() {
-            // NOTE: This call automatically gets ALL products because no 'limit' is passed.
+            // Determine URL based on page (bootstrap.php uses limit=4, Products.php uses all)
+            // Simple check: if #featured-product-list exists, we are on homepage
+            const isHome = $('#featured-product-list').length > 0;
+            const url = isHome ? 'product_store_api.php?limit=4' : 'product_store_api.php';
+
             $.ajax({
-                url: 'product_store_api.php',
+                url: url,
                 type: 'GET',
                 dataType: 'json',
                 success: function(response) {
-                    // *** FIX: Removed the undefined $loadingIndicator. We clear the container instead. ***
                     productListContainer.empty(); 
 
-                    if (response.success && response.products.length > 0) {
-                        // Loop through products and create HTML
+                    if (response.products && response.products.length > 0) {
                         response.products.forEach(product => {
-                            // Ensure price is a valid number, defaulting to 0.00
                             const price = parseFloat(product.price) || 0.00;
+                            // Escape quotes for the JSON string to prevent JS errors
+                            const productData = JSON.stringify(product).replace(/"/g, '&quot;');
                             
                             const productCard = `
                                 <div class="col">
-                                    <div class="card h-100 shadow-sm border-0">
-                                        <img src="${product.product_image || 'https://placehold.co/400x200?text=Product+Image'}" 
-                                             class="card-img-top product-card-img" 
-                                             alt="${product.name}" 
-                                             onerror="this.onerror=null;this.src='https://placehold.co/400x200?text=Image+Missing';">
+                                    <div class="card h-100 shadow-sm border-0 product-card-hover">
+                                        <a href="#" class="text-decoration-none text-dark view-product-details" data-product='${productData}'>
+                                            <img src="${product.product_image || 'https://placehold.co/400x200?text=Product+Image'}" 
+                                                 class="card-img-top product-card-img" 
+                                                 alt="${product.name}" 
+                                                 style="height: 200px; object-fit: cover; cursor: pointer;"
+                                                 onerror="this.onerror=null;this.src='https://placehold.co/400x200?text=Image+Missing';">
+                                        </a>
+                                        
                                         <div class="card-body d-flex flex-column">
-                                            <h5 class="card-title">${product.name}</h5>
-                                            <p class="card-text text-muted flex-grow-1">${product.description.substring(0, 70) + (product.description.length > 70 ? '...' : '')}</p>
-                                            <p class="card-text fs-4 fw-bold mb-3">$${price.toFixed(2)}</p>
-                                            <button 
-                                                class="btn btn-primary add-to-cart-btn mt-auto" 
-                                                data-product-id="${product.product_id}"
-                                            >
-                                                <i class="fas fa-cart-plus"></i> Add to Cart
-                                            </button>
+                                            <a href="#" class="text-decoration-none text-dark view-product-details" data-product='${productData}'>
+                                                <h5 class="card-title fw-bold">${product.name}</h5>
+                                            </a>
+                                            <p class="card-text text-muted flex-grow-1 small">
+                                                ${product.description ? product.description.substring(0, 60) + '...' : ''}
+                                            </p>
+                                            <p class="card-text fs-5 fw-bold text-primary mb-3">₱${price.toFixed(2)}</p>
+                                            
+                                            <div class="mt-auto d-flex gap-2">
+                                                <button 
+    class="btn btn-outline-primary flex-grow-1 add-to-cart-btn" 
+    data-product-id="${product.product_id}"
+>
+    <i class="fas fa-shopping-bag"></i> Add
+</button>
+                                                <button 
+    class="btn btn-success flex-grow-1 buy-now-btn" 
+    data-product-id="${product.product_id}"
+>
+    <i class="fas fa-bolt me-1"></i> Buy 
+</button>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -584,88 +668,126 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
                             productListContainer.append(productCard);
                         });
                     } else {
-                        // Handle case where API works but returns no products
-                        productListContainer.append(`
-                            <div class="col-12">
-                                <div class="alert alert-warning text-center" role="alert">
-                                    <h4 class="alert-heading">No Products Available</h4>
-                                    <p class="mb-0">The store currently has no products listed.</p>
-                                </div>
-                            </div>
-                        `);
+                        productListContainer.append('<div class="col-12 text-center py-5">No products found.</div>');
                     }
                 },
-                error: function(xhr, status, error) {
-                    // Handle API failure (e.g., database connection error in product_store_api.php)
-                    productListContainer.empty().append(`
-                        <div class="col-12">
-                            <div class="alert alert-danger text-center" role="alert">
-                                <h4 class="alert-heading">Failed to Load Products!</h4>
-                                <p>Could not connect to the product data source.</p>
-                                <p class="mb-0"><small>Error: ${xhr.status} ${status}</small></p>
-                            </div>
-                        </div>
-                    `);
-                    console.error("Product Fetch Error:", error, xhr.responseText);
+                error: function() {
+                    productListContainer.html('<div class="col-12 text-center text-danger">Failed to load products.</div>');
                 }
             });
         }
         
-        // Load products when the page is ready
         fetchAndRenderProducts();
 
-    // === ADD TO CART BUTTON HANDLER ===
-      
-      // --- ADD TO CART AJAX LOGIC ---
-        // Attaches a click handler to all buttons with the class 'add-to-cart-btn'
-        $('.add-to-cart-btn').on('click', function() {
-            // Retrieve the product ID from the data attribute
-            var productId = $(this).data('product-id');
-            // Default quantity is 1 for a single click
-            var quantity = 1; 
 
-            // Disable button and show loading state
-            var $button = $(this);
-            $button.prop('disabled', true).text('Adding...');
+        // --- OPEN PRODUCT DETAILS MODAL ---
+        $(document).on('click', '.view-product-details', function(e) {
+            e.preventDefault();
+            // Retrieve data from the clicked element
+            const product = $(this).data('product');
+            
+            // Populate Modal
+            // Reset quantity to 1 every time modal opens
+            $('#modalQuantity').val(1);
+// Set the max attribute to match stock (prevents ordering more than available)
+            $('#modalQuantity').attr('max', product.stock_quantity);
+            $('#modalProductImage').attr('src', product.product_image);
+            $('#modalProductName').text(product.name);
+            $('#modalProductPrice').text(parseFloat(product.price).toFixed(2));
+            $('#modalProductDescription').text(product.description);
+            $('#modalStockCount').text(product.stock_quantity);
+            
+            // Attach IDs to the buttons inside the modal so they work too!
+            $('#modalAddToCartBtn').data('product-id', product.product_id);
+            $('#modalBuyNowBtn').data('product-id', product.product_id);
+
+            // Show Badge Logic
+            if(product.stock_quantity > 0) {
+                $('#modalStockBadge').removeClass('bg-danger').addClass('bg-success').text('In Stock');
+                $('#modalBuyNowBtn, #modalAddToCartBtn').prop('disabled', false);
+            } else {
+                $('#modalStockBadge').removeClass('bg-success').addClass('bg-danger').text('Out of Stock');
+                $('#modalBuyNowBtn, #modalAddToCartBtn').prop('disabled', true);
+            }
+
+            // Open Modal
+            const modal = new bootstrap.Modal(document.getElementById('productDetailsModal'));
+            modal.show();
+        });
+
+
+        // --- HANDLER: ADD TO CART (Standard) ---
+        $(document).on('click', '.add-to-cart-btn', function() {
+            handleCartAction($(this), 'add');
+        });
+
+        // --- HANDLER: BUY NOW (Add + Redirect) ---
+        $(document).on('click', '.buy-now-btn', function() {
+            handleCartAction($(this), 'buy_now');
+        });
+
+        // Combined Function for Bag Actions
+        function handleCartAction($btn, type) {
+            var productId = $btn.data('product-id');
+            var originalText = $btn.html();
+            
+            // Default quantity is 1 (for grid buttons)
+            var quantity = 1;
+
+            // NEW: If this button is inside the modal, grab the input value
+            if ($btn.closest('#productDetailsModal').length > 0) {
+                quantity = $('#modalQuantity').val();
+                
+                // Basic validation
+                if(quantity < 1) quantity = 1;
+            }
+            
+            // Loading State
+            $btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
 
             $.ajax({
                 url: 'cart_action.php?action=add',
                 type: 'POST',
                 dataType: 'json',
-                data: { 
-                    product_id: productId, 
-                    quantity: quantity 
-                },
+                data: { product_id: productId, quantity: quantity }, // Send the dynamic quantity
                 success: function(response) {
-                    // Use a custom modal or message box instead of alert() in production
                     if (response.success) {
-                        alert("Success! " + response.message);
+                        updateCartCount(response.total_items);
                         
-                        // TODO: Update the cart count icon in the header here!
-                        updateCartCount(response.total_items); 
+                        if (type === 'buy_now') {
+                            // REDIRECT IMMEDIATELY TO CHECKOUT
+                            window.location.href = 'checkout.php';
+                        } else {
+                            // Stay on page and show toast
+                            showToast(response.message, 'success');
+                            // If action came from modal, close it
+                            var modalEl = document.getElementById('productDetailsModal');
+                            var modal = bootstrap.Modal.getInstance(modalEl);
+                            if (modal) modal.hide();
+                        }
                     } else {
-                        alert("Cart Error: " + response.message);
+                        showToast(response.message, 'error');
                     }
                 },
-                error: function(xhr, status, error) {
-                    // If the user isn't logged in, the server returns 401
+                error: function(xhr) {
                     if (xhr.status === 401) {
-                        // NOTE: If the PHP handler returns JSON error, this will be available in xhr.responseJSON
-                        alert("Error: You must be logged in to add items to the cart.");
+                        var prodModal = bootstrap.Modal.getInstance(document.getElementById('productDetailsModal'));
+                        if (prodModal) prodModal.hide();
+
+                        const loginModal = new bootstrap.Modal(document.getElementById('loginModal'));
+                        loginModal.show();
+                        $('#loginMessage').text("Please log in to purchase.").css('color', 'red');
                     } else {
-                        alert("An unknown error occurred while adding to cart.");
-                        console.error("AJAX Error:", error);
+                        showToast("An error occurred.", 'error');
                     }
                 },
                 complete: function() {
-                    // Re-enable button
-                    $button.prop('disabled', false).html('<i class="fas fa-cart-plus"></i> Add to Cart');
+                    $btn.prop('disabled', false).html(originalText);
                 }
             });
-        });
-
-    });
-    </script>
-    
+        }
+    });
+  </script>
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer" style="z-index: 1100;"></div>
 </body>
 </html>
