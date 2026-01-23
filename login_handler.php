@@ -7,22 +7,21 @@ include_once 'includes/utils.php';
 $conn = get_db_connection();
 
 // Check if $conn was successfully established
-if ($conn === null) { // get_db_connection returns null on failure
-    ob_clean(); // Clean any buffered output before sending error JSON
-    http_response_code(500); // Internal Server Error
+if ($conn === null) { 
+    ob_clean(); 
+    http_response_code(500); 
     die(json_encode([
         "success" => false,
-        "message" => "Database connection failed." // Error already logged by get_db_connection
+        "message" => "Database connection failed." 
     ]));
 }
 
 // Ensure character set is set for the connection
 $conn->set_charset("utf8mb4");
 
-
 // 1. Get and sanitize input
 $email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL);
-$plain_password = filter_input(INPUT_POST, 'password', FILTER_SANITIZE_STRING);
+$plain_password = filter_input(INPUT_POST, 'password', FILTER_SANITIZE_STRING); // Note: FILTER_SANITIZE_STRING is deprecated in PHP 8.1+, but works for now. 
 
 if (empty($email) || empty($plain_password)) {
     http_response_code(400);
@@ -40,16 +39,6 @@ if ($result->num_rows === 1) {
     $user = $result->fetch_assoc();
     $hashed_password = $user['hashed_password'];
 
-    // --- TEMPORARY DEBUGGING CODE START ---
-// Compare the submitted password to the retrieved hash
-$is_verified = password_verify($plain_password, $hashed_password);
-
-// If verification fails, show the hash and the submitted password (temporarily, NEVER DO THIS IN PRODUCTION)
-if (!$is_verified) {
-    echo "DEBUG FAIL: Verification failed. Submitted: " . $plain_password . " | Hash: " . $hashed_password;
-    exit();
-}
-
     // 3. Verify the password
     if (password_verify($plain_password, $hashed_password)) {
         
@@ -62,6 +51,7 @@ if (!$is_verified) {
 
     } else {
         // Failure: Password mismatch
+        // This is what will show up now instead of the "DEBUG FAIL" message
         echo "Invalid email or password."; 
     }
 } else {

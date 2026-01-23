@@ -40,8 +40,8 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
 <body>
 
   <!-- NAVBAR -->
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+      <div class="container">
       <a class="navbar-brand" href="bootstrap.php">Recur</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
@@ -140,7 +140,7 @@ $cart_item_count = get_cart_item_count(); // Calculate the count for display
             </div>
             <div class="col-md-4 text-center mb-4">
               <img src="https://scontent.fmnl40-1.fna.fbcdn.net/v/t39.30808-1/578820433_122151905678870248_2924641142162495703_n.jpg?stp=c0.9.720.720a_dst-jpg_s200x200_tt6&_nc_cat=104&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeGQrnrmd0liYFzzlJ4nq5NAC_dlYhNn_vEL92ViE2f-8cfyC8CfWr2Q8DTUB65clGYutCCxA-i15D7U0JsqfDm6&_nc_ohc=ZkKDRJ2z6I0Q7kNvwHIKTnN&_nc_oc=AdlQfQryKAhaj9L0dLel4Nukh_uq3c5prAJ5mWTX3mXXrteyRD9pCMQhoKGgrfvhVlQ&_nc_zt=24&_nc_ht=scontent.fmnl40-1.fna&_nc_gid=T-MYbDVDAr9nYt46yG5nnQ&oh=00_Afrys01ouMrkpsEtj-ZKFwRWKabavzBb0mXOsvutZ6RBIA&oe=6977A497" class="rounded-circle mb-2" alt="Team Member 3">
-              <h5>Jemira</h5>
+              <h5>Jemira Levine</h5>
               <p class="text-muted">Customer Success</p>
             </div>
           </div>
